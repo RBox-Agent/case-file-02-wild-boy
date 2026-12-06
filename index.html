@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASE FILE 02: THE WILD BOY</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+:root{--g:#82ff9e;--p:#ff4fd8;--c:#6cf;--bg:#05070d;--dim:#4c9a60;--y:#ffd36b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 20% 0%,#10244a 0,#05070d 55%) fixed;color:var(--g);font-family:"Courier New",monospace;min-height:100vh}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.wrap{max-width:1100px;margin:0 auto;padding:18px}
+h1{margin:.2em 0 0;font-size:1.9rem;letter-spacing:.14em;color:#e8f3ff;text-shadow:0 0 14px var(--c)}
+.sub{color:var(--p);letter-spacing:.2em;font-size:.8rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.bar{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--dim);font-size:.8rem;border:1px solid #1d5a30;border-bottom:0;border-radius:10px 10px 0 0;padding:6px 12px;background:#000}
+#mute,#lang{background:#000;color:var(--g);border:1px solid #1d5a30;border-radius:10px;font:inherit;font-size:.75rem;padding:2px 9px;margin-left:8px;cursor:pointer}#mute:hover,#lang:hover{border-color:var(--p);color:var(--p)}
+.tele{display:flex;flex-direction:column}
+.pt{display:flex;gap:12px;align-items:center;background:#06101a;border:1px solid #1d5a30;border-bottom:0;padding:10px 12px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:bold;color:#05070d;background:var(--c);box-shadow:0 0 12px var(--c)}
+.av.mt{background:var(--g);box-shadow:0 0 12px var(--g)}.av.ma{background:var(--y);box-shadow:0 0 12px var(--y)}.av.mw{background:#8a8aa8;box-shadow:0 0 8px #8a8aa8}
+.pt b{color:#e8f3ff}.pt .st{font-size:.75rem;color:var(--dim)}
+#mood{margin-left:auto;font-size:.75rem;color:var(--p);border:1px solid #5a1d52;border-radius:10px;padding:2px 9px}
+#chat{background:#000;border:1px solid var(--g);padding:14px;height:56vh;min-height:340px;overflow-y:auto;box-shadow:0 0 24px rgba(130,255,158,.15);font-size:.95rem;line-height:1.45}
+.sys{color:var(--c);letter-spacing:.1em;text-align:center;margin:6px 0 10px;font-weight:bold}
+.narr{color:var(--dim);font-style:italic;margin:6px 0 12px;white-space:pre-wrap}
+.msg{margin:0 0 12px;max-width:88%}.msg .who{font-size:.7rem;color:var(--dim);margin-bottom:2px}
+.msg .bub{padding:8px 12px;border-radius:12px;white-space:pre-wrap}
+.msg.ana{margin-right:auto}.msg.ana .bub{background:#0d1f2d;border:1px solid #1e4a6a;color:#cfeaff}
+.msg.you{margin-left:auto;text-align:right}.msg.you .bub{background:#1a0d22;border:1px solid #6a1e5e;color:#ffd0f4;text-align:left}
+.sup{border-left:3px solid var(--y);padding:4px 10px;margin:0 0 14px;color:var(--y);font-size:.85rem}.sup .tag{font-weight:bold;letter-spacing:.1em}.sup .dl{color:var(--dim);font-size:.75rem;margin-top:2px}
+#typing{height:1.2em;font-size:.75rem;color:var(--dim);padding:4px 12px;background:#000;border:1px solid var(--g);border-top:0;border-bottom:0;visibility:hidden}
+#choices{display:flex;flex-direction:column;gap:8px;padding:10px;background:#000;border:1px solid var(--g);border-top:1px solid #1d5a30;border-radius:0 0 10px 10px;min-height:56px}
+.choice{display:flex;gap:10px;text-align:left;background:#000;color:var(--g);border:1px solid #1d5a30;border-radius:10px;padding:8px 12px;font:inherit;font-size:.9rem;cursor:pointer;line-height:1.35}
+.choice:hover,.choice:focus{border-color:var(--p);color:#fff;outline:0}.choice .num{color:var(--p);font-weight:bold}.choice.big{justify-content:center;color:var(--p);border-color:var(--p);font-weight:bold}
+.hint{font-size:.7rem;color:var(--dim)}
+.file{border:1px solid #1d5a30;border-radius:10px;background:#000;box-shadow:0 0 18px rgba(108,204,255,.08);align-self:start}
+.file .hd{padding:8px 12px;color:var(--c);letter-spacing:.14em;font-weight:bold;border-bottom:1px solid #1d5a30}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px}#tabs button{background:#000;color:var(--g);border:1px solid #1d5a30;border-radius:12px;font:inherit;font-size:.75rem;padding:3px 10px;cursor:pointer}#tabs button.on,#tabs button:hover{border-color:var(--p);color:var(--p)}
+#pane{padding:6px 12px 12px;max-height:56vh;overflow-y:auto;font-size:.85rem;line-height:1.4}
+.fact{margin:0 0 8px;padding-left:10px;border-left:2px solid #1e4a6a;color:#cfeaff}.dim{color:var(--dim)}
+.term{margin-bottom:8px}.term b{color:var(--p);display:block}.term span{color:#cfeaff}
+.start h2,.rep h2{color:#e8f3ff;letter-spacing:.14em;text-shadow:0 0 12px var(--c);margin:.2em 0 .6em}
+.disc{border:1px solid var(--y);color:var(--y);padding:8px 10px;border-radius:8px;font-size:.85rem}
+.rep h3{color:var(--p);letter-spacing:.1em;margin:1.2em 0 .4em;font-size:.95rem}.rep ul{padding-left:18px;margin:0}.rep li{margin-bottom:.5em;color:#cfeaff}
+.rep .top{display:flex;gap:16px;align-items:center;margin-bottom:12px}.grade{font-size:3.4rem;font-weight:bold;color:var(--p);text-shadow:0 0 16px var(--p);border:2px solid var(--p);border-radius:12px;width:84px;height:84px;display:grid;place-items:center}
+.gl{color:var(--dim)}.gn{color:#e8f3ff;font-size:1.1rem}
+.bar2{display:flex;gap:10px;align-items:center;margin:6px 0}.bl{width:170px;font-size:.8rem}.tr{flex:1;height:12px;background:#08120c;border:1px solid #1d5a30;border-radius:6px;overflow:hidden}.fl{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--p))}.bv{width:44px;text-align:right;font-size:.8rem}
+footer{color:var(--dim);font-size:.75rem;margin-top:14px}
+footer#v1f{margin-top:6px}
+footer#v1f a{color:var(--dim)}
+</style></head><body><div class="wrap">
+<h1 id="h1">CASE FILE 02: THE WILD BOY</h1><div class="sub" id="sub"></div>
+<div class="grid">
+<section class="tele">
+<div class="bar"><span id="barl"></span><span><button id="lang" type="button" title="Language">EN</button><button id="mute" type="button" aria-pressed="false" title="Toggle sound">sound: on</button></span></div>
+<div class="pt"><div class="av" id="av">V</div><div><b>Victor</b><div class="st" id="sessline"></div></div><div id="mood"></div></div>
+<div id="chat" aria-live="polite"></div>
+<div id="typing"></div>
+<div id="choices"></div>
+</section>
+<aside class="file"><div class="hd" id="ftitle">CASE FILE</div><div id="tabs"></div><div id="pane"></div></aside>
+</div>
+<footer id="foot"></footer><footer id="v1f"><a id="v1link" href="https://rbox-agent.github.io/case-file-01-anna-o/"></a></footer>
+</div>
+<script>
+"use strict";
+function t(a,b){return [a,b]}
+/* CASE FILE 02: THE WILD BOY — data (EN/ES via t()) */
+var CHX={};
+var SES=[
+{title:t("Arrival","La llegada"),
+ date:t("Paris, autumn 1800","París, otoño de 1800"),
+ intro:t("A boy of about twelve, captured in the woods of Aveyron, arrives at the National Institution for Deaf-Mutes in Paris. You are Dr. Jean-Marc Itard, 25, the school's new physician. Everyone has an opinion about the boy. The boy has none that he can say.","Un niño de unos doce años, capturado en los bosques de Aveyron, llega a la Institución Nacional de Sordomudos de París. Usted es el Dr. Jean-Marc Itard, 25 años, médico nuevo de la escuela. Todos opinan sobre el niño. El niño no puede decir nada."),
+ close:t("The first answers come without tests: he hears, he watches, he chooses. The work can begin.","Las primeras respuestas llegan sin pruebas: oye, observa, elige. El trabajo puede comenzar."),
+ nodes:[
+ {ana:t("*The boy crouches by the wall, filthy, scarred, watchful. He bites when a keeper reaches for him. The director asks: is he deaf, an idiot, or wild? He wants your answer by Friday.*","*El niño se agacha junto al muro, sucio, con cicatrices, alerta. Muerde cuando un celador se acerca. El director pregunta: ¿es sordo, idiota o salvaje? Quiere su respuesta para el viernes.*"),unlock:["deafq"],
+  ch:[
+  {txt:t("Give me time. I'll observe him first: what he eats, what he hears, what he fears.","Deme tiempo. Lo observaré primero: qué come, qué oye, qué teme."),d:{r:1,i:2,e:1,s:1},rep:t("*For three days you watch. He hears walnuts crack behind him and turns. He is not deaf.*","*Durante tres días usted observa. Él oye crujir nueces detrás y se gira. No es sordo.*"),fb:t("Observation before diagnosis. His hearing answered one question without a single test.","Observar antes de diagnosticar. Su oído respondió una pregunta sin una sola prueba.")},
+  {txt:t("The examination comes first. Hold him still and test his hearing and reflexes today.","El examen va primero. Sujétenlo y probemos hoy su oído y sus reflejos."),d:{r:-2,i:0,e:-1,s:-1},rep:t("*It takes three men. The tests tell you little. The boy learns only that you are one more keeper.*","*Hacen falta tres hombres. Las pruebas dicen poco. El niño solo aprende que usted es un celador más.*"),fb:t("Restraint for convenience taught him to fear you and bought almost no information.","Sujetarlo por comodidad le enseñó a temerle y compró casi ninguna información.")},
+  {txt:t("Ask the keepers what they have seen, then write a cautious first note.","Pregunte a los celadores qué han visto, y escriba una primera nota cautelosa."),d:{r:0,i:1,e:0,s:0},rep:t("*Their reports conflict: wild animal, imbecile, victim. You write: too early to say.*","*Sus informes contradicen: animal salvaje, imbécil, víctima. Usted escribe: es pronto para decir.*"),fb:t("Secondhand reports are cheap but noisy. Your caution is honest.","Los informes de segunda mano son baratos pero ruidosos. Su cautela es honesta.")}
+  ],
+  chx:[
+  {txt:t("Visit at his hour, not yours. Watch him at dawn, when the halls are empty.","Vaya a su hora, no a la suya. Obsérvelo al alba, cuando los pasillos están vacíos."),d:{r:1,i:1,e:0,s:0},rep:t("*At dawn he stands at the window, perfectly still, watching rain. It is the only peace he shows.*","*Al alba está junto a la ventana, inmóvil, mirando la lluvia. Es la única paz que muestra.*"),fb:t("Meeting a patient in their own rhythms reveals what forced exams hide.","Ver a un paciente en sus propios ritmos revela lo que los exámenes forzados ocultan.")},
+  {txt:t("Feed him yourself tonight. Nothing else. Just sit nearby while he eats.","Déle de comer usted mismo esta noche. Nada más. Solo siéntese cerca mientras come."),d:{r:2,i:0,e:0,s:1},rep:t("*He snatches the food and retreats, then slows, watching you not move. He finishes calmly.*","*Arrebata la comida y se aleja, luego se calma, viendo que usted no se mueve. Termina tranquilo.*"),fb:t("Trust begins with the body, not the mind. You became safe at mealtime.","La confianza empieza por el cuerpo, no por la mente. Usted se volvió seguro a la hora de comer.")}
+  ]},
+ {ana:t("*A crowd gathers at the gates. Paris wants to see 'the wild boy'. A newspaper man offers money for a look. The director sees funding in the fame.*","*Una multitud se junta en las rejas. París quiere ver al 'niño salvaje'. Un periodista ofrece dinero por verlo. El director ve fondos en la fama.*"),unlock:["spectacle"],
+  ch:[
+  {txt:t("No spectators. He is a patient, not an exhibition. I'll answer the papers myself, briefly.","Nada de espectadores. Es un paciente, no una exhibición. Contestaré yo a la prensa, brevemente."),d:{r:1,i:0,e:2,s:1},rep:t("*The crowd thins. His days quiet down, and he sleeps through the night for the first time.*","*La multitud se dispersa. Sus días se calman, y duerme la noche entera por primera vez.*"),fb:t("Shielding a patient from spectacle is care, and it costs you the publicity.","Proteger a un paciente del espectáculo es cuidado, y le cuesta la publicidad.")},
+  {txt:t("Let them look from a distance. The institution needs the attention and the money.","Déjelos mirar de lejos. La institución necesita la atención y el dinero."),d:{r:-1,i:0,e:-2,s:-1},rep:t("*The boy screams at the faces at the fence and will not eat that day.*","*El niño grita a las caras en la reja y ese día no come.*"),fb:t("Funding matters, but you spent his trust to buy it.","Los fondos importan, pero usted pagó con su confianza.")},
+  {txt:t("Let the director decide; my job is medicine, not gatekeeping.","Que decida el director; mi trabajo es la medicina, no la portería."),d:{r:-1,i:0,e:0,s:0},rep:t("*The director sells tickets for a week. The boy's progress stalls.*","*El director vende entradas una semana. El progreso del niño se estanca.*"),fb:t("Deferring the decision is still a decision; it just moves the cost to him.","Delegar la decisión también es decidir; solo traslada el costo a él.")}
+  ],
+  chx:[
+  {txt:t("Offer the newspaper your written account instead, no visits.","Ofrezca al periódico su relato escrito, sin visitas."),d:{r:0,i:0,e:1,s:0},rep:t("*The paper prints your dry paragraph and the crowd loses interest within days.*","*El periódico publica su párrafo seco y la multitud pierde interés en días.*"),fb:t("Controlling the story protects him without a fight you would lose.","Controlar el relato lo protege sin una pelea que perdería.")},
+  {txt:t("One supervised visit for the benefactors who fund the school. No press.","Una visita supervisada para los benefactores que financian la escuela. Sin prensa."),d:{r:0,i:0,e:1,s:0},rep:t("*Two benefactors leave impressed and quiet. The boy never notices.*","*Dos benefactores se van impresionados y en silencio. El niño ni se entera.*"),fb:t("A limited compromise can fund the work without feeding the spectacle.","Un compromiso limitado puede financiar el trabajo sin alimentar el espectáculo.")}
+  ]},
+ {ana:t("*The housekeeper, Madame Guérin, has taken to leaving bread for him and mending his clothes. He lets her near. The director wants a formal progress plan from you instead.*","*La ama de llaves, Madame Guérin, ha empezado a dejarle pan y a remendarle la ropa. Él la deja acercarse. El director quiere en cambio un plan formal de progreso.*"),unlock:["guerin"],
+  ch:[
+  {txt:t("Keep Madame Guérin central. Attachment is the door to everything else. I'll build the plan around her.","Mantenga a Madame Guérin en el centro. El apego es la puerta a todo lo demás. Construiré el plan alrededor de ella."),d:{r:2,i:1,e:1,s:1},rep:t("*The boy begins to follow her, and tolerates you where she stands.*","*El niño empieza a seguirla, y lo tolera a usted donde ella está.*"),fb:t("Itard's real decision: Guérin became the boy's anchor. Treatment flowed through that bond.","La decisión real de Itard: Guérin se volvió el ancla del niño. El tratamiento fluyó por ese vínculo.")},
+  {txt:t("Replace informal kindness with a strict program. Affection without method goes nowhere.","Sustituya la bondad informal por un programa estricto. El cariño sin método no llega a nada."),d:{r:-1,i:-1,e:0,s:-1},rep:t("*The boy withdraws the same week. The program has no one to hold it up.*","*El niño se retrae esa misma semana. El programa no tiene quién lo sostenga.*"),fb:t("Method without attachment fails with a child who trusts no one.","El método sin apego fracasa con un niño que no confía en nadie.")},
+  {txt:t("Write the plan the director wants, but keep Guérin's role unofficial, off the record.","Escriba el plan que quiere el director, pero deje el papel de Guérin extraoficial, fuera del informe."),d:{r:0,i:0,e:-1,s:0},rep:t("*The plan looks tidy on paper, and the real work stays invisible.*","*El plan se ve ordenado en papel, y el trabajo real queda invisible.*"),fb:t("Hiding the human core of treatment to satisfy paperwork distorts both.","Esconder el núcleo humano del tratamiento por papeleo distorsiona ambos.")}
+  ],
+  chx:[
+  {txt:t("Ask Guérin what he loves. Build from that.","Pregunte a Guérin qué le gusta. Construya desde ahí."),d:{r:1,i:2,e:0,s:0},rep:t("*She answers at once: walnuts, warm water, and the wind. You write all three down.*","*Ella responde de inmediato: nueces, agua tibia y el viento. Usted anota las tres.*"),fb:t("The person closest to the patient is a source of data no exam matches.","La persona más cercana al paciente es una fuente de datos que ningún examen iguala.")},
+  {txt:t("Name him. A name is the start of a person; 'the wild boy' is a label.","Póngale nombre. Un nombre es el inicio de una persona; 'el niño salvaje' es una etiqueta."),d:{r:1,i:1,e:1,s:0},rep:t("*From a play you once heard, you choose Victor. He soon turns at the sound.*","*De una obra que oyó una vez, elige Víctor. Pronto se gira al oírlo.*"),fb:t("Itard really named him Victor. Personhood before pedagogy.","Itard de verdad lo llamó Victor. La persona antes que la pedagogía.")}
+  ]}
+]},
+{title:t("First Trust","Primera confianza"),
+ date:t("Paris, winter 1800 to 1801","París, invierno de 1800 a 1801"),
+ intro:t("Winter 1800. The boy has survived the crowd and the move. Now the slow work: trust.","Invierno de 1800. El niño sobrevivió a la multitud y al traslado. Ahora el trabajo lento: la confianza."),
+ close:t("Winter thaws. He eats at a table, sleeps through most nights, and turns at his name: Victor.","El invierno cede. Come a la mesa, duerme casi toda la noche, y se gira ante su nombre: Victor."),
+ nodes:[
+ {ana:t("*One freezing morning Victor slips out and throws himself naked into the snow, rolling in delight. The keepers run to fetch him in. Guérin hesitates.*","*Una mañana helada, Victor se escabulle y se tira desnudo a la nieve, rodando de gusto. Los celadores corren a traerlo. Guérin duda.*"),unlock:["snow"],
+  ch:[
+  {txt:t("Let him have the snow a few minutes. Watch. Then warm baths after, no scolding.","Déjelo disfrutar la nieve unos minutos. Observe. Luego baños tibios, sin regaño."),d:{r:2,i:1,e:0,s:1},rep:t("*He plays, shivers, and comes in willingly for the warm water. Something in him starts to link you with allowed joy.*","*Juega, tiembla, y entra por su pie al agua tibia. Algo en él empieza a unirle a usted con la alegría permitida.*"),fb:t("Reading the need (sensation, freedom) instead of the rule violation turned a crisis into trust.","Leer la necesidad (sensación, libertad) en vez de la infracción convirtió una crisis en confianza.")},
+  {txt:t("Bring him in at once. He will freeze, and the school cannot answer for it.","Tráiganlo dentro ya. Se va a helar, y la escuela no puede responder por eso."),d:{r:-1,i:0,e:1,s:0},rep:t("*He is dragged in screaming. The risk is managed; the moment is lost.*","*Lo arrastran dentro gritando. El riesgo se maneja; el momento se pierde.*"),fb:t("Safety first is right at the edge; here it was used past the edge.","La seguridad primero es correcta en el límite; aquí se usó más allá del límite.")},
+  {txt:t("From now on, lock the door at dawn.","De ahora en adelante, cierren la puerta al alba."),d:{r:-1,i:0,e:-1,s:-1},rep:t("*The escapes stop. So does the window watching, his one visible pleasure.*","*Las escapadas cesan. También el mirar por la ventana, su único placer visible.*"),fb:t("Preventing behavior by removing freedom shrinks his world to your convenience.","Prevenir conductas quitando libertad encoge su mundo a su comodidad.")}
+  ],
+  chx:[
+  {txt:t("Make a ritual: cold snow, then warm bath, same order daily. Let him learn sequences.","Haga un ritual: nieve fría, luego baño tibio, mismo orden diario. Que aprenda secuencias."),d:{r:1,i:2,e:0,s:1},rep:t("*Within weeks he leads you to the baths himself, in order, unprompted.*","*En semanas él mismo lo guía a los baños, en orden, sin que se lo pidan.*"),fb:t("Itard used exactly this: predictable sequences were his first lessons.","Itard usó justo esto: las secuencias predecibles fueron sus primeras lecciones.")},
+  {txt:t("Take notes on what he seeks: cold, wind, heights, water. That is his vocabulary so far.","Tome nota de lo que busca: frío, viento, alturas, agua. Ese es su vocabulario por ahora."),d:{r:0,i:2,e:0,s:0},rep:t("*Your list grows: he seeks sensation, not company. Yet. It guides every lesson you design.*","*Su lista crece: busca sensación, no compañía. Aún. Guía cada lección que diseña.*"),fb:t("His sensory appetites were the curriculum hiding in plain sight.","Sus apetitos sensoriales eran el currículo escondido a la vista.")}
+  ]},
+ {ana:t("*Victor grabs food with his hands, eats crouched, and bolts from the table. A trustee visits and calls it 'revolting'. He suggests the boy be fed apart, out of sight.*","*Victor agarra la comida con las manos, come agachado y sale huyendo de la mesa. Un patrono lo llama 'repugnante'. Sugiere que el niño coma aparte, fuera de la vista.*"),unlock:["table"],
+  ch:[
+  {txt:t("He eats at the table with us, as he is. Manners can wait; belonging cannot.","Come a la mesa con nosotros, tal como es. Los modales pueden esperar; la pertenencia no."),d:{r:2,i:0,e:1,s:1},rep:t("*Weeks of mess. Then, slowly, a plate is used, then a spoon, unforced.*","*Semanas de desorden. Luego, despacio, usa un plato, luego una cuchara, sin forzar.*"),fb:t("Inclusion first, skills second. Forcing manners would have priced him out of the room.","Inclusión primero, habilidades después. Forzar modales lo habría expulsado del cuarto.")},
+  {txt:t("Feed him apart until his manners improve. The trustee has a point about standards.","Que coma aparte hasta que mejoren sus modales. El patrono tiene razón sobre las normas."),d:{r:-1,i:0,e:-1,s:0},rep:t("*Out of sight, his eating gets wilder, not better. No model, no change.*","*Fuera de la vista, su manera de comer empeora, no mejora. Sin modelo, no hay cambio.*"),fb:t("Segregation for appearance removes the very models he would imitate.","Segregar por apariencias quita los mismos modelos que él imitaría.")},
+  {txt:t("Compromise: he eats at the table, but at a separate small table of his own.","Compromiso: come en el comedor, pero en una mesita propia, aparte."),d:{r:0,i:0,e:0,s:0},rep:t("*He accepts his corner. Progress is slow; nobody is scandalized.*","*Acepta su rincón. El progreso es lento; nadie se escandaliza.*"),fb:t("A workable half-measure, though it teaches him he is not quite one of you.","Una media medida funcional, aunque le enseña que no es del todo uno de ustedes.")}
+  ],
+  chx:[
+  {txt:t("Teach one gesture at meals: hand over the bowl when he wants more. Start there.","Enseñe un gesto en las comidas: entregar el cuenco cuando quiera más. Empiece ahí."),d:{r:1,i:2,e:0,s:1},rep:t("*In a month he slides the bowl to you and waits. His first deliberate request.*","*En un mes le acerca el cuenco y espera. Su primera petición deliberada.*"),fb:t("Communication starts as concrete exchange. That bowl was his first sentence.","La comunicación empieza como intercambio concreto. Ese cuenco fue su primera frase.")},
+  {txt:t("Answer the trustee in writing: document his starting point and every change since.","Conteste al patrono por escrito: documente su punto de partida y cada cambio desde entonces."),d:{r:0,i:1,e:1,s:0},rep:t("*The trustee reads, grumbles, and stops visiting unannounced.*","*El patrono lee, refunfuña, y deja de venir sin avisar.*"),fb:t("Documentation defends the patient better than arguments do.","La documentación defiende al paciente mejor que los argumentos.")}
+  ]},
+ {ana:t("*At night Victor sometimes rocks and wails, a sound like an animal's. The other children are frightened. The night keeper wants him moved to a cell.*","*De noche Victor a veces se mece y aúlla, un sonido como de animal. Los otros niños tienen miedo. El celador nocturno quiere moverlo a una celda.*"),unlock:["night"],
+  ch:[
+  {txt:t("Guérin moves to the adjacent room; a lamp stays lit; I will note what sets the nights off.","Guérin se muda al cuarto contiguo; una lámpara queda encendida; yo anotaré qué provoca las noches malas."),d:{r:2,i:1,e:1,s:2},rep:t("*The wailing fades in weeks. Your notes tie it to days of crowds and force.*","*Los aullidos ceden en semanas. Sus notas los ligan a días de multitudes y fuerza.*"),fb:t("Treating the cause (overwhelm) beat containing the symptom.","Tratar la causa (la sobrecarga) superó a contener el síntoma.")},
+  {txt:t("Move him to the cell. The other children need their sleep too.","Múdenlo a la celda. Los otros niños también necesitan dormir."),d:{r:-1,i:0,e:-1,s:-1},rep:t("*The wails echo longer from the cell. Everyone sleeps worse, Victor most of all.*","*Los aullidos resuenan más desde la celda. Todos duermen peor, Victor sobre todo.*"),fb:t("Isolation managed the hallway, not the boy.","El aislamiento manejó el pasillo, no al niño.")},
+  {txt:t("Sedate him on bad nights.","Sédenlo en las noches malas."),d:{r:0,i:-1,e:-1,s:-1},rep:t("*He sleeps, and is dull and unreachable the next day.*","*Duerme, y está apagado e inalcanzable al día siguiente.*"),fb:t("Chemical quiet steals the next day's learning.","La calma química roba el aprendizaje del día siguiente.")}
+  ],
+  chx:[
+  {txt:t("Track the pattern for two weeks before deciding anything.","Registre el patrón dos semanas antes de decidir nada."),d:{r:0,i:2,e:0,s:1},rep:t("*The pattern is plain: bad nights follow days of force. You change the days.*","*El patrón es claro: las noches malas siguen a días de fuerza. Usted cambia los días.*"),fb:t("Two weeks of data prevented a permanent bad decision.","Dos semanas de datos evitaron una mala decisión permanente.")},
+  {txt:t("Sleep in the building yourself for a week and answer his nights personally.","Duerma usted en el edificio una semana y atienda sus noches en persona."),d:{r:1,i:1,e:0,s:1},rep:t("*He learns that the dark brings a calm face, not a keeper's grip.*","*Aprende que la oscuridad trae un rostro calmado, no la mano de un celador.*"),fb:t("Costly, and it worked; presence is a treatment.","Costoso, y funcionó; la presencia es un tratamiento.")}
+  ]}
+]},
+{title:t("The Method","El método"),
+ date:t("Paris, spring 1801","París, primavera de 1801"),
+ intro:t("You set out your five aims in writing: awaken his senses, attach him to social life, teach imitation, extend his needs, and lead him toward speech. The work begins in earnest.","Usted pone por escrito sus cinco metas: despertar sus sentidos, vincularlo a la vida social, enseñarle imitación, ampliar sus necesidades y guiarlo hacia el habla. El trabajo empieza en serio."),
+ close:t("The method holds. He communicates, in his way, and the Academy's doubt softens into watching.","El método sostiene. Él se comunica, a su manera, y la duda de la Academia se ablanda en observación."),
+ nodes:[
+ {ana:t("*Victor ignores lessons but stares at the hot milk. You hold a cup near him; he looks from the cup to your face, waiting.*","*Victor ignora las lecciones pero mira fijo la leche caliente. Usted acerca una taza; él mira de la taza a su cara, esperando.*"),unlock:["milk"],
+  ch:[
+  {txt:t("Pair the milk with a visible word-card, every time. Let want teach attention.","Junte la leche con una tarjeta de palabra visible, cada vez. Que el deseo enseñe atención."),d:{r:1,i:2,e:0,s:1},rep:t("*Weeks later he brings you the card himself: LAIT. His first word, in letters.*","*Semanas después él mismo le trae la tarjeta: LAIT. Su primera palabra, en letras.*"),fb:t("Itard's real breakthrough: desire drives attention better than drills.","El verdadero avance de Itard: el deseo impulsa la atención mejor que los ejercicios.")},
+  {txt:t("No milk until he sits through the standard lesson like the other children.","Sin leche hasta que aguante la lección estándar como los otros niños."),d:{r:-1,i:-1,e:-1,s:-1},rep:t("*He leaves. The lesson happens for an empty chair.*","*Él se va. La lección ocurre para una silla vacía.*"),fb:t("Withholding the one thing he wants buys obedience, never learning.","Negarle lo único que quiere compra obediencia, nunca aprendizaje.")},
+  {txt:t("Give the milk freely and keep lessons separate. Do not mix care with training.","Dé la leche libremente y mantenga las lecciones aparte. No mezcle cuidado con entrenamiento."),d:{r:0,i:0,e:1,s:0},rep:t("*He trusts you more, and learns nothing new that month.*","*Confía más en usted, y no aprende nada nuevo ese mes.*"),fb:t("Kindness alone is necessary and not sufficient.","La bondad sola es necesaria y no suficiente.")}
+  ],
+  chx:[
+  {txt:t("Write the letters on the cup itself.","Escriba las letras en la propia taza."),d:{r:0,i:2,e:0,s:0},rep:t("*He traces the letters with a finger daily, no pressure at all.*","*Él traza las letras con el dedo a diario, sin presión alguna.*"),fb:t("Embedding the lesson in the object removes the battle of wills.","Incrustar la lección en el objeto elimina la batalla de voluntades.")},
+  {txt:t("Try imitation first: drink loudly, exaggerate, make it a game.","Pruebe primero la imitación: beba ruidosamente, exagere, hágalo un juego."),d:{r:1,i:1,e:0,s:0},rep:t("*He watches, and for the first time, copies you: slurp for slurp.*","*Él observa, y por primera vez, lo copia: sorbo por sorbo.*"),fb:t("Imitation was Itard's third aim for a reason; it preceded all speech.","La imitación era la tercera meta de Itard por algo; precedió a todo habla.")}
+  ]},
+ {ana:t("*Pinel, the great alienist, examines the boy and tells the Academy: 'An incurable idiot. Education is wasted on him.' The letter reaches your desk before the boy's breakfast.*","*Pinel, el gran alienista, examina al niño y dice a la Academia: 'Un idiota incurable. Educarlo es desperdiciar.' La carta llega a su mesa antes del desayuno del niño.*"),unlock:["pinel"],
+  ch:[
+  {txt:t("Write Pinel respectfully, with your observations: he learns, therefore he can learn. Ask for a year.","Escriba a Pinel con respeto, con sus observaciones: aprende, luego puede aprender. Pida un año."),d:{r:1,i:2,e:1,s:0},rep:t("*Pinel answers: 'You have your year. Prove me wrong; I would enjoy it.'*","*Pinel responde: 'Tiene su año. Demuéstreme que me equivoco; lo disfrutaría.'*"),fb:t("Challenging authority with data, not defiance, kept the door open. Pinel really did soften.","Desafiar a la autoridad con datos, no con desafío, mantuvo la puerta abierta. Pinel de verdad cedió.")},
+  {txt:t("Accept the verdict. Pinel has seen thousands; you have seen one boy.","Acepte el veredicto. Pinel ha visto miles; usted ha visto un niño."),d:{r:-2,i:-2,e:0,s:-1},rep:t("*The lessons stop for a month before you can bear it, and resume.*","*Las lecciones se detienen un mes hasta que usted no lo soporta, y vuelven.*"),fb:t("Deference to authority over your own evidence is still a clinical choice, and here a bad one.","Deferir a la autoridad por encima de su propia evidencia también es una decisión clínica, y aquí mala.")},
+  {txt:t("Ignore the letter. Work speaks for itself.","Ignore la carta. El trabajo habla por sí solo."),d:{r:0,i:0,e:-1,s:0},rep:t("*Rumors fill the silence. Funding questions follow.*","*Los rumores llenan el silencio. Siguen preguntas sobre fondos.*"),fb:t("Silence lets the other side own the story.","El silencio deja que el otro lado sea dueño del relato.")}
+  ],
+  chx:[
+  {txt:t("Show, don't argue: invite Pinel to watch the milk lesson.","Muestre, no discuta: invite a Pinel a ver la lección de la leche."),d:{r:1,i:1,e:1,s:0},rep:t("*Pinel watches the boy bring the card. He says nothing, but he stays an hour.*","*Pinel mira al niño traer la tarjeta. No dice nada, pero se queda una hora.*"),fb:t("One demonstration outweighs ten letters.","Una demostración pesa más que diez cartas.")},
+  {txt:t("Test the claim like a scientist: define in writing what 'improvement' means by December.","Ponga a prueba la afirmación como científico: defina por escrito qué es 'mejorar' para diciembre."),d:{r:0,i:2,e:0,s:0},rep:t("*Your list: he will make requests, follow two routines, learn five signs. Now you have a falsifiable bet.*","*Su lista: hará peticiones, seguirá dos rutinas, aprenderá cinco signos. Ahora tiene una apuesta falsable.*"),fb:t("A written prediction turns an argument into an experiment.","Una predicción escrita convierte una discusión en un experimento.")}
+  ]},
+ {ana:t("*Progress is real but slow: he dresses with help, eats at table, follows routines, knows a dozen signs. A colleague suggests showing the boy at the Academy as proof.*","*El progreso es real pero lento: se viste con ayuda, come a la mesa, sigue rutinas, conoce una docena de signos. Un colega sugiere exhibir al niño en la Academia como prueba.*"),unlock:["academy"],
+  ch:[
+  {txt:t("No performance. I will show the Academy my notes and his written words, not the boy.","Nada de exhibición. Mostraré a la Academia mis notas y sus palabras escritas, no al niño."),d:{r:1,i:0,e:2,s:0},rep:t("*The Academy grumbles at papers instead of a spectacle. The boy has an ordinary week.*","*La Academia refunfuña ante papeles en vez de un espectáculo. El niño tiene una semana ordinaria.*"),fb:t("Evidence can travel without the patient having to.","La evidencia puede viajar sin que el paciente tenga que hacerlo.")},
+  {txt:t("One demonstration could secure his funding forever.","Una demostración podría asegurar su financiación para siempre."),d:{r:-1,i:0,e:-1,s:-1},rep:t("*He freezes under forty staring eyes and screams. The Academy calls it inconclusive.*","*Se paraliza bajo cuarenta ojos fijos y grita. La Academia lo llama no concluyente.*"),fb:t("The stage undoes, in an hour, what the classroom built in months.","El escenario deshace, en una hora, lo que el aula construyó en meses.")},
+  {txt:t("Ask the boy, in signs, whether he wants to go. Follow his answer.","Pregunte al niño, con signos, si quiere ir. Siga su respuesta."),d:{r:1,i:1,e:2,s:0},rep:t("*He signs no, clearly. It is, you realize, his first informed refusal: progress in itself.*","*Él hace el signo de no, claramente. Es, se da cuenta, su primera negativa informada: progreso en sí misma.*"),fb:t("Assent capacity is easy to underestimate. He had more of it than the Academy assumed.","La capacidad de asentimiento se subestima fácil. Él tenía más de la que la Academia suponía.")}
+  ],
+  chx:[
+  {txt:t("Do it at the school, in his room, with Guérin beside him. A few academicians, quietly.","Hágalo en la escuela, en su cuarto, con Guérin a su lado. Unos pocos académicos, en silencio."),d:{r:1,i:0,e:1,s:0},rep:t("*With Guérin beside him he performs every sign, calm. Two academicians attend and leave persuaded.*","*Con Guérin a su lado hace cada signo, tranquilo. Dos académicos asisten y salen convencidos.*"),fb:t("Environment and attachment carry performance; move the mountain to the boy.","El entorno y el apego sostienen el desempeño; mueva la montaña hacia el niño.")},
+  {txt:t("Write the interim report now, honestly, including the failures.","Escriba el informe provisional ahora, con honestidad, incluidos los fracasos."),d:{r:0,i:1,e:2,s:0},rep:t("*Your 1801 report lists gains and dead ends alike. It is the failures other teachers quote for decades.*","*Su informe de 1801 lista avances y callejones sin salida. Son los fracasos los que otros maestros citan por décadas.*"),fb:t("Itard's first report really was that honest, and it built a field.","El primer informe de Itard de verdad fue así de honesto, y construyó un campo.")}
+  ]}
+]},
+{title:t("Speech","El habla"),
+ date:t("Paris, 1802 to 1803","París, 1802 a 1803"),
+ intro:t("1802. Routines hold, signs grow. The hardest aim remains: speech.","1802. Las rutinas aguantan, los signos crecen. Queda la meta más dura: el habla."),
+ close:t("Speech never comes, but language does, in letters and signs. You stop mourning the one and build on the other.","El habla nunca llega, pero el lenguaje sí, en letras y signos. Usted deja de llorar por el uno y construye sobre lo otro."),
+ nodes:[
+ {ana:t("*Today, frustrated at a locked cupboard, Victor blurts a sound: 'O Dieu!' then falls silent again. The staff is electrified. Speech seems one push away.*","*Hoy, frustrado ante un armario cerrado, Victor suelta un sonido: '¡O Dieu!' y vuelve a callar. El personal se electriza. El habla parece a un empujón.*"),unlock:["odieu"],
+  ch:[
+  {txt:t("Do not chase it. Note it, and keep building understanding first; words follow meaning.","No lo persiga. Anótelo, y siga construyendo comprensión primero; las palabras siguen al significado."),d:{r:1,i:2,e:0,s:1},rep:t("*The sound returns rarely, but his comprehension grows weekly. He understands far more than he will ever say.*","*El sonido vuelve rara vez, pero su comprensión crece semanal. Entiende mucho más de lo que jamás dirá.*"),fb:t("Itard concluded the same: comprehension outran speech all his life.","Itard concluyó lo mismo: la comprensión superó al habla toda su vida.")},
+  {txt:t("Drill the sound daily. Strike while the iron is hot.","Practique el sonido a diario. Haga hecho el hierro estando caliente."),d:{r:-1,i:-1,e:0,s:-1},rep:t("*Under pressure the sound disappears entirely for months.*","*Bajo presión el sonido desaparece por completo durante meses.*"),fb:t("Speech under pressure retreats; you cannot drill a voice out of hiding.","El habla bajo presión se retrae; no se saca una voz de su escondite a golpe de ejercicio.")},
+  {txt:t("Celebrate loudly, so he associates speech with reward.","Celebre en voz alta, para que asocie el habla con recompensa."),d:{r:0,i:0,e:0,s:0},rep:t("*He startles at the noise and avoids the cupboard, and your excitement, for days.*","*Se asusta con el ruido y evita el armario, y su entusiasmo, por días.*"),fb:t("Even praise is stimulus; dose it for this boy.","Incluso el elogio es estímulo; dosifíquelo para este niño.")}
+  ],
+  chx:[
+  {txt:t("Recreate the conditions, not the demand: the cupboard, the want, the wait.","Recreé las condiciones, no la exigencia: el armario, el deseo, la espera."),d:{r:1,i:1,e:0,s:1},rep:t("*Twice more, sounds come at the edge of want. Each time you stay calm, and he stays near.*","*Dos veces más, los sonidos llegan al borde del deseo. Cada vez usted se mantiene calmado, y él cerca.*"),fb:t("Shaping conditions beats demanding performance.","Formar las condiciones supera a exigir el desempeño.")},
+  {txt:t("Shift the goal: if voice won't come, writing will. Double down on letters and signs.","Cambie la meta: si la voz no viene, la escritura sí. Apueste doble a letras y signos."),d:{r:0,i:2,e:1,s:0},rep:t("*His written vocabulary doubles in months: lait, livre, plume, names of people.*","*Su vocabulario escrito se duplica en meses: lait, livre, plume, nombres de personas.*"),fb:t("Communication has more than one door; you found his.","La comunicación tiene más de una puerta; usted encontró la suya.")}
+  ]},
+ {ana:t("*A visiting professor scoffs: 'Metal letters and picture cards. A parlor trick, not language. The boy merely trades tokens.'*","*Un profesor visitante se burla: 'Letras de metal y tarjetas con dibujos. Un truco de salón, no lenguaje. El niño solo cambia fichas.'*"),
+  ch:[
+  {txt:t("'He requests, refuses, and corrects errors with those tokens. That is function. The rest is theory.'","'Pide, rechaza y corrige errores con esas fichas. Eso es función. Lo demás es teoría.'"),d:{r:0,i:2,e:0,s:0},rep:t("*The professor leaves unpersuaded, but you are clearer than before on what matters.*","*El profesor se va sin convencerse, pero usted tiene más claro que antes qué importa.*"),fb:t("Function over form: a definition of language that serves the learner.","Función sobre forma: una definición de lenguaje que sirve al aprendiz.")},
+  {txt:t("He may be right. Push harder for spoken words; tokens may be a dead end.","Quizá tenga razón. Insista más en las palabras habladas; las fichas pueden ser un callejón sin salida."),d:{r:-1,i:-1,e:0,s:-1},rep:t("*Two months of articulation drills: exhaustion, no words, and the cards gather dust.*","*Dos meses de ejercicios de articulación: agotamiento, ninguna palabra, y las tarjetas cogen polvo.*"),fb:t("Abandoning a working channel to chase a prestigious one costs the learner.","Abandonar un canal que funciona por perseguir uno prestigioso le cuesta al aprendiz.")},
+  {txt:t("Offer him a demonstration and let the boy answer.","Ofrézcale una demostración y deje que el niño responda."),d:{r:0,i:0,e:1,s:0},rep:t("*The boy spells LAIT, receives milk, and ignores the professor entirely. Point made.*","*El niño deletrea LAIT, recibe leche, e ignora al profesor por completo. Punto hecho.*"),fb:t("Let the work speak; the boy is unbothered by theory.","Deje que el trabajo hable; al niño la teoría no le preocupa.")}
+  ],
+  chx:[
+  {txt:t("Test the criticism: can he use cards for something new, never trained?","Ponga a prueba la crítica: ¿puede usar tarjetas para algo nuevo, nunca entrenado?"),d:{r:0,i:2,e:0,s:0},rep:t("*You hide a pear; he builds PEAR plus the sign for want. A novel combination: language, or its doorway.*","*Usted esconde una pera; él junta PERA más el signo de querer. Una combinación nueva: lenguaje, o su puerta.*"),fb:t("Novel combinations are the test of real communication.","Las combinaciones nuevas son la prueba de la comunicación real.")},
+  {txt:t("Document all channels equally: what he says, what he signs, what he spells.","Documente todos los canales por igual: lo que dice, lo que signa, lo que deletrea."),d:{r:0,i:1,e:1,s:0},rep:t("*Your records show one boy, three channels, one mind. Later teachers will build on exactly this.*","*Sus registros muestran un niño, tres canales, una mente. Maestros posteriores construirán justo sobre esto.*"),fb:t("Multi-channel documentation became standard in special education.","La documentación multicanal se volvió estándar en la educación especial.")}
+  ]},
+ {ana:t("*You fall ill for three weeks. Returning, you find Victor regressed: wild meals, torn clothes, night wails again. Guérin kept him fed and safe, but the lessons lapsed.*","*Usted cae enfermo tres semanas. Al volver, Victor ha retrocedido: comidas salvajes, ropa rota, aullidos de nuevo. Guérin lo mantuvo alimentado y a salvo, pero las lecciones caducaron.*"),
+  ch:[
+  {txt:t("No scolding, no crash program. Rebuild the routines exactly as before, slowly.","Sin regaños, sin programa intensivo. Reconstruya las rutinas exactamente como antes, despacio."),d:{r:2,i:1,e:1,s:1},rep:t("*In a month he is back, and the rebuild takes half the time the first build did.*","*En un mes está de vuelta, y la reconstrucción toma la mitad del tiempo de la primera.*"),fb:t("Regression after disruption is normal; re-teaching is faster than teaching.","La regresión tras una interrupción es normal; reenseñar es más rápido que enseñar.")},
+  {txt:t("He must catch up fast; double the daily lessons.","Debe ponerse al día rápido; duplique las lecciones diarias."),d:{r:-1,i:-1,e:0,s:-1},rep:t("*He resists, bites, and the nights get worse before they get better.*","*Se resiste, muerde, y las noches empeoran antes de mejorar.*"),fb:t("Intensity cannot substitute for sequence; pressure extends regression.","La intensidad no sustituye a la secuencia; la presión alarga la regresión.")},
+  {txt:t("Accept the loss; perhaps the gains were never his, only your presence.","Acepte la pérdida; quizá los avances nunca fueron suyos, solo su presencia."),d:{r:-1,i:-2,e:-1,s:0},rep:t("*You nearly quit, until he brings you the LAIT card on his own. The skill was his after all.*","*Casi abandona, hasta que él le trae la tarjeta LAIT por su cuenta. La habilidad era suya después de todo.*"),fb:t("Regression tests what was learned; his core skills survived.","La regresión prueba lo aprendido; sus habilidades centrales sobrevivieron.")}
+  ],
+  chx:[
+  {txt:t("Ask Guérin what the three weeks were like before changing anything.","Pregunte a Guérin cómo fueron las tres semanas antes de cambiar nada."),d:{r:1,i:1,e:0,s:0},rep:t("*'He watched the door every day,' she says. The regression was grief, not forgetting.*","*'Miraba la puerta todos los días', dice. La regresión fue duelo, no olvido.*"),fb:t("Reading regression as attachment changes the treatment: reunion, not remediation.","Leer la regresión como apego cambia el tratamiento: reencuentro, no remediación.")},
+  {txt:t("Write lesson cards Guérin can run without you, from now on.","Escriba tarjetas de lección que Guérin pueda aplicar sin usted, de ahora en adelante."),d:{r:0,i:1,e:1,s:1},rep:t("*Guérin runs half the lessons within the year. The program no longer lives in one man.*","*Guérin aplica la mitad de las lecciones en un año. El programa ya no vive en un solo hombre.*"),fb:t("Programs that depend on one person are fragile; write them down.","Los programas que dependen de una persona son frágiles; escríbalos.")}
+  ]}
+]},
+{title:t("The Report","El informe"),
+ date:t("Paris, 1806","París, 1806"),
+ intro:t("1806. Five years in, the Academy and the ministry want a verdict. So does the boy's future.","1806. Cinco años después, la Academia y el ministerio quieren un veredicto. Y el futuro del niño también."),
+ close:t("The report goes out, honest to the last page. Whatever history says, the boy's five years are on record, truly.","El informe sale, honesto hasta la última página. Diga lo que diga la historia, los cinco años del niño quedan registrados, de verdad."),
+ nodes:[
+ {ana:t("*Five years on, Victor is a gentle adolescent: routines, signs, written words, affection for Guérin. But he will never speak, never live alone. The Academy wants your final verdict.*","*Cinco años después, Victor es un adolescente apacible: rutinas, signos, palabras escritas, cariño a Guérin. Pero nunca hablará, nunca vivirá solo. La Academia quiere su veredicto final.*"),
+  ch:[
+  {txt:t("Report the truth: partial success, durable limits, and what education can and cannot do.","Informe la verdad: éxito parcial, límites duraderos, y qué puede y qué no puede la educación."),d:{r:1,i:2,e:2,s:1},rep:t("*Your second report admits every limit. Séguin and Montessori will cite it as their starting point.*","*Su segundo informe admite cada límite. Séguin y Montessori lo citarán como su punto de partida.*"),fb:t("The honest report is the one that built special education.","El informe honesto es el que construyó la educación especial.")},
+  {os:1,txt:t("Declare the experiment a success. He is civilized, transformed; write it boldly and the field is yours.","Declare el experimento un éxito. Está civilizado, transformado; escríbalo en grande y el campo es suyo."),d:{r:0,i:-1,e:-2,s:-1},rep:t("*The Academy applauds. The boy, somehow, does not look transformed.*","*La Academia aplaude. El niño, de algún modo, no parece transformado.*"),fb:t("Declaring victory is tempting when fame arrives before results.","Declarar la victoria tienta cuando la fama llega antes que los resultados.")},
+  {txt:t("Bury the case. A quiet file protects him and your name alike.","Enterre el caso. Un expediente quieto lo protege a él y a su nombre por igual."),d:{r:0,i:-1,e:0,s:0},rep:t("*The boy's five years vanish into a drawer, and every future Victor loses the map.*","*Los cinco años del niño desaparecen en un cajón, y cada Victor futuro pierde el mapa.*"),fb:t("Privacy has a price when the case is a field's evidence.","La privacidad tiene un precio cuando el caso es la evidencia de un campo.")}
+  ],
+  chx:[
+  {txt:t("Publish both columns: his limits in one, his gains in the other.","Publique ambas columnas: sus límites en una, sus logros en la otra."),d:{r:0,i:2,e:2,s:0},rep:t("*Reviewers call it unflinching. Teachers call it useful. It is the same thing.*","*Los críticos lo llaman implacable. Los maestros lo llaman útil. Es lo mismo.*"),fb:t("Two-column honesty: limits and gains, neither erasing the other.","Honestidad a dos columnas: límites y logros, sin que uno borre al otro.")},
+  {txt:t("Before writing, ask Guérin what the report must not miss.","Antes de escribir, pregunte a Guérin qué no debe faltar en el informe."),d:{r:1,i:1,e:1,s:0},rep:t("*She says: 'Write that he is happy. Nobody ever writes that.' It goes on the first page.*","*Ella dice: 'Escriba que es feliz. Nadie escribe eso jamás.' Va en la primera página.*"),fb:t("Outcome measures miss what caregivers see. 'He is happy' is data.","Las medidas de resultado no ven lo que ven los cuidadores. 'Es feliz' es dato.")}
+  ]},
+ {ana:t("*Puberty brings storms: Victor screams, strikes out, once tears a room apart. The trustees demand restraints, 'as used in all asylums'.*","*La pubertad trae tormentas: Victor grita, golpea, una vez destroza un cuarto. Los patronos exigen sujeciones, 'como en todos los manicomios'.*"),unlock:["puberty"],
+  ch:[
+  {txt:t("No restraints as routine. Quiet room, Guérin's presence, and a review of what triggers the storms.","Nada de sujeciones como rutina. Cuarto tranquilo, presencia de Guérin, y revisar qué dispara las tormentas."),d:{r:1,i:1,e:2,s:2},rep:t("*The storms ebb in months. Your trigger list (crowds, force, idleness) reshapes the whole schedule.*","*Las tormentas ceden en meses. Su lista de detonantes (multitudes, fuerza, ocio) remodela todo el horario.*"),fb:t("Restraint as routine was the era's default and its disgrace; you refused it.","La sujeción rutinaria era la norma de la época y su vergüenza; usted la rechazó.")},
+  {txt:t("Authorize restraints for the worst episodes only. The trustees must be answered.","Autorice sujeciones solo para los peores episodios. Hay que responder a los patronos."),d:{r:-1,i:0,e:-1,s:-1},rep:t("*'Worst' creeps wider within months; the straps hang ready, and he knows it.*","*'Los peores' se amplían en meses; las correas cuelgan listas, y él lo sabe.*"),fb:t("Exceptional force becomes routine by inches.","La fuerza excepcional se vuelve rutina a pulgadas.")},
+  {txt:t("Send him to the asylum; the school is not equipped for this.","Envíelo al manicomio; la escuela no está equipada para esto."),d:{r:-2,i:0,e:-1,s:-1},rep:t("*You visit once. He does not look up from the corner. You bring him back the same day.*","*Usted lo visita una vez. Él no levanta la vista del rincón. Lo trae de vuelta el mismo día.*"),fb:t("Placement is a treatment decision; the wrong one ends the person you were building.","El internamiento es una decisión de tratamiento; la equivocada termina a la persona que usted construía.")}
+  ],
+  chx:[
+  {txt:t("Exhaustion is medicine here: long walks, physical work, real tasks.","El cansancio es medicina aquí: largas caminatas, trabajo físico, tareas reales."),d:{r:1,i:1,e:0,s:2},rep:t("*Wood chopping, errands, miles of walking. The storms lose their fuel.*","*Cortar leña, recados, kilómetros a pie. Las tormentas pierden su combustible.*"),fb:t("Purposeful activity regulated him better than any strap.","La actividad con propósito lo reguló mejor que cualquier correa.")},
+  {txt:t("Track every storm for a month: time, trigger, length, what ended it.","Registre cada tormenta un mes: hora, detonante, duración, qué la terminó."),d:{r:0,i:2,e:0,s:1},rep:t("*The log shows most storms follow idle afternoons. You fill the afternoons.*","*El registro muestra que la mayoría sigue a tardes ociosas. Usted llena las tardes.*"),fb:t("Measurement turned a frightening behavior into a solvable schedule.","Medir convirtió una conducta temible en un horario resoluble.")}
+  ]},
+ {ana:t("*The minister's office writes: justify continued funds for one boy, when the school holds a hundred deaf children.*","*El ministerio escribe: justifique seguir financiando a un niño, cuando la escuela alberga cien sordos.*"),
+  ch:[
+  {txt:t("Answer with both: Victor's documented gains, and how his methods now serve the hundred.","Responda con ambos: los logros documentados de Victor, y cómo sus métodos ya sirven a los cien."),d:{r:0,i:2,e:1,s:0},rep:t("*Funds continue, modestly. Your sensory methods enter the deaf school's curriculum.*","*Los fondos siguen, modestos. Sus métodos sensoriales entran al currículo de la escuela de sordos.*"),fb:t("The true yield of the case was method, not the single outcome.","El verdadero rendimiento del caso fue el método, no el resultado individual.")},
+  {txt:t("Threaten publicity: cut the famous wild boy, and Paris will hear of it.","Amenace con publicidad: recorten al famoso niño salvaje, y París se enterará."),d:{r:0,i:-1,e:-1,s:-1},rep:t("*The minister pays, and never forgives it. Every future request is cold.*","*El ministro paga, y nunca lo perdona. Cada petición futura es fría.*"),fb:t("Leverage spent on one budget line costs goodwill on all the rest.","La palanca gastada en una línea de presupuesto cuesta buena voluntad en todas las demás.")},
+  {txt:t("Let it lapse. The boy has what he needs: Guérin, routine, a room. Money is not the point.","Déjelo caducar. El niño tiene lo que necesita: Guérin, rutina, un cuarto. El dinero no es el punto."),d:{r:0,i:0,e:1,s:-1},rep:t("*The stipend ends. Guérin's salary goes with it, and she nearly loses her post.*","*El estipendio termina. El salario de Guérin se va con él, y casi pierde su puesto.*"),fb:t("Idealism that forgets payroll still lands on real people.","El idealismo que olvida la nómina también cae sobre personas reales.")}
+  ],
+  chx:[
+  {txt:t("Itemize the real costs and the real returns, in francs and in methods shared.","Desglose los costos reales y los beneficios reales, en francos y en métodos compartidos."),d:{r:0,i:1,e:1,s:0},rep:t("*The clerk finds, to his surprise, the case is cheap. It stays funded.*","*El funcionario descubre, para su sorpresa, que el caso es barato. Sigue financiado.*"),fb:t("Administration respects arithmetic; give it some.","La administración respeta la aritmética; déle un poco.")},
+  {txt:t("Ask the deaf school's director to co-sign: these methods serve his pupils too.","Pida al director de la escuela de sordos que cofirme: estos métodos también sirven a sus alumnos."),d:{r:0,i:1,e:1,s:0},rep:t("*Two signatures carry what one could not.*","*Dos firmas cargan lo que una no podía.*"),fb:t("Allies turn one patient's case into an institution's interest.","Los aliados convierten el caso de un paciente en interés de la institución.")}
+  ]}
+]},
+{title:t("Adolescence","La adolescencia"),
+ date:t("Paris, 1806 to 1810","París, 1806 a 1810"),
+ intro:t("The experiment winds down; the life goes on. Adolescence, aging caregivers, and the question every case dodges: what happens after.","El experimento se apaga; la vida sigue. Adolescencia, cuidadores que envejecen, y la pregunta que todo caso esquiva: qué pasa después."),
+ close:t("The years settle. A young man tends a garden where a wild boy once raged.","Los años se asientan. Un joven cuida un jardín donde un niño salvaje una vez rugió."),
+ nodes:[
+ {ana:t("*Victor, nearly grown, watches young couples in the park with a puzzled ache. One day he follows a girl, gently but insistently. She is frightened.*","*Victor, casi adulto, mira a las parejas jóvenes en el parque con una pena perpleja. Un día sigue a una muchacha, suave pero insistente. Ella se asusta.*"),
+  ch:[
+  {txt:t("Teach boundaries with signs and routines, the way you taught everything: kindly, concretely, repeatedly.","Enseñe límites con signos y rutinas, como enseñó todo: con amabilidad, concreción, repetición."),d:{r:1,i:2,e:1,s:1},rep:t("*Months of patient work: greet, step back, hands to self. He learns, as he learned everything, slowly and for good.*","*Meses de trabajo paciente: saludar, dar un paso atrás, manos quietas. Aprende, como aprendió todo, despacio y para siempre.*"),fb:t("Concrete taught boundaries protect him and others; denial protects no one.","Los límites enseñados en concreto lo protegen a él y a otros; la negación no protege a nadie.")},
+  {txt:t("Keep him indoors from now on. The risk to others settles the question.","Manténgalo dentro de ahora en adelante. El riesgo a otros zanja la cuestión."),d:{r:-1,i:-1,e:-1,s:-1},rep:t("*The storms return worse than the park problem ever was.*","*Las tormentas vuelven peores de lo que el problema del parque jamás fue.*"),fb:t("Solitary confinement for adolescence is a life sentence for a stage.","El confinamiento solitario por la adolescencia es cadena perpetua por una etapa.")},
+  {txt:t("Say nothing; he cannot understand, and it will pass.","No diga nada; no puede entender, y pasará."),d:{r:0,i:-1,e:-1,s:-1},rep:t("*It does not pass; it finds worse doors.*","*No pasa; encuentra peores puertas.*"),fb:t("What you do not teach, he invents, badly.","Lo que usted no enseña, él lo inventa, mal.")}
+  ],
+  chx:[
+  {txt:t("Give him more supervised social time, not less: walks, visits, the market, with Guérin.","Déle más tiempo social supervisado, no menos: paseos, visitas, el mercado, con Guérin."),d:{r:1,i:1,e:1,s:1},rep:t("*Around people, guided, he softens: he nods, offers his arm to Guérin, tips his cap.*","*Entre gente, guiado, se ablanda: asiente, ofrece el brazo a Guérin, se descubre.*"),fb:t("Social skill grows in society, not in hiding.","La habilidad social crece en sociedad, no escondido.")},
+  {txt:t("Write a sign-story about people, feelings, and rules, and read it with him nightly.","Escriba una historia en signos sobre personas, sentimientos y reglas, y léala con él cada noche."),d:{r:1,i:1,e:0,s:0},rep:t("*He points to the 'friend' picture, then to Guérin, then to you. Whatever the story taught, that was worth it.*","*Él señala el dibujo de 'amigo', luego a Guérin, luego a usted. Enseñe lo que enseñe la historia, eso valió la pena.*"),fb:t("Narrative teaching works even where explanation cannot.","La enseñanza narrativa funciona incluso donde la explicación no puede.")}
+  ]},
+ {ana:t("*You are offered the chief physician's post at Val-de-Grâce hospital. It means leaving the school, the daily lessons, the boy.*","*Le ofrecen el puesto de médico jefe del hospital Val-de-Grâce. Significa dejar la escuela, las lecciones diarias, al niño.*"),
+  ch:[
+  {txt:t("Take the post, and hand Victor's program, written and complete, to Guérin and the school.","Tome el puesto, y entregue el programa de Victor, escrito y completo, a Guérin y a la escuela."),d:{r:1,i:1,e:2,s:1},rep:t("*The program outlives you in that building. Itard's real life went this way; his methods stayed.*","*El programa le sobrevive en ese edificio. La vida real de Itard fue así; sus métodos se quedaron.*"),fb:t("A career and a patient can both be honored: documentation is the bridge.","Una carrera y un paciente pueden honrarse ambos: la documentación es el puente.")},
+  {txt:t("Decline. The boy comes first, above every ambition.","Rechácelo. El niño va primero, sobre toda ambición."),d:{r:1,i:-1,e:0,s:-1},rep:t("*You stay, and in quiet moments you resent it, and he senses it, and no one wins.*","*Usted se queda, y en momentos quietos lo resiente, y él lo nota, y nadie gana.*"),fb:t("Martyrdom is not a treatment plan; the patient pays for the resentment.","El martirio no es un plan de tratamiento; el paciente paga el resentimiento.")},
+  {txt:t("Take him with you to the hospital, as a servant-patient.","Lléveselo al hospital, como paciente-sirviente."),d:{r:-1,i:-1,e:-2,s:-1},rep:t("*A ward is not a home, and a role is not a family. It ends in a month.*","*Una sala no es un hogar, y un puesto no es una familia. Termina en un mes.*"),fb:t("Reframing a person as staff for your convenience is a boundary failure, kindly meant or not.","Convertir a una persona en personal por su comodidad es un fallo de límites, por bien intencionado que sea.")}
+  ],
+  chx:[
+  {txt:t("Split the week: half at the hospital, half at the school, with Guérin bridging.","Divida la semana: mitad hospital, mitad escuela, con Guérin de puente."),d:{r:1,i:0,e:1,s:0},rep:t("*It holds, barely, for a year. The boy learns your calendar better than you do.*","*Aguanta, apenas, un año. El niño aprende su calendario mejor que usted.*"),fb:t("Imperfect continuity beats perfect abandonment.","La continuidad imperfecta supera al abandono perfecto.")},
+  {txt:t("Ask the boy, with signs: this change, yes or no? He will answer.","Pregunte al niño, con signos: este cambio, ¿sí o no? Él responderá."),d:{r:1,i:1,e:1,s:0},rep:t("*He signs your name, then points to the school. Then he shrugs, as if to say: both, somehow.*","*Él signa su nombre, luego señala la escuela. Luego se encoge de hombros, como diciendo: ambos, de algún modo.*"),fb:t("He understood more of the situation than the trustees did.","Él entendió más de la situación que los patronos.")}
+  ]},
+ {ana:t("*Guérin is aging, and asks what becomes of Victor when she is gone. You have no good answer.*","*Guérin envejece, y pregunta qué será de Victor cuando ella falte. Usted no tiene buena respuesta.*"),unlock:["pension"],
+  ch:[
+  {txt:t("Build the answer now: a small pension, a named successor at the school, papers in order.","Construya la respuesta ahora: una pequeña pensión, un sucesor nombrado en la escuela, papeles en regla."),d:{r:1,i:1,e:2,s:2},rep:t("*It is done within the year. The boy's future no longer depends on any single heartbeat.*","*Queda hecho en un año. El futuro del niño ya no depende de un solo corazón.*"),fb:t("Planning a vulnerable person's future is care, not pessimism. He outlived her by years, and the plan held.","Planificar el futuro de una persona vulnerable es cuidado, no pesimismo. Él la sobrevivió años, y el plan aguantó.")},
+  {txt:t("Reassure her; you will figure it out when the time comes.","Tranquilícela; ya lo resolverá cuando llegue el momento."),d:{r:0,i:-1,e:-1,s:-1},rep:t("*She nods, and does not sleep better, and neither do you.*","*Ella asiente, y no duerme mejor, y usted tampoco.*"),fb:t("Unmade plans are still plans, made by default and by chance.","Los planes no hechos también son planes, hechos por defecto y por azar.")},
+  {txt:t("The state owes him; petition for a lifelong royal pension.","El Estado le debe; pida una pensión real de por vida."),d:{r:0,i:0,e:1,s:0},rep:t("*The petition crawls for years and lands, small but real.*","*La petición se arrastra años y llega, pequeña pero real.*"),fb:t("Slow justice is still justice; start it early.","La justicia lenta sigue siendo justicia; empiece pronto.")}
+  ],
+  chx:[
+  {txt:t("Teach Victor a trade-task he can keep: gardening at the school, paid in coin he saves.","Enseñe a Victor un oficio que pueda conservar: jardinería en la escuela, pagada en monedas que ahorra."),d:{r:1,i:1,e:0,s:1},rep:t("*He weeds, waters, earns, saves. Pride suits him better than pity.*","*Desyerba, riega, gana, ahorra. El orgullo le sienta mejor que la lástima.*"),fb:t("Meaningful work is the most durable therapy you gave him.","El trabajo con sentido es la terapia más duradera que le dio.")},
+  {txt:t("Write his story plainly, so the public remembers a person, not a spectacle.","Escriba su historia con sencillez, para que el público recuerde a una persona, no un espectáculo."),d:{r:0,i:1,e:1,s:0},rep:t("*Paris reads of Victor the gardener, not the wild boy. Strangers nod to him on the street.*","*París lee sobre Victor el jardinero, no el niño salvaje. Los desconocidos lo saludan en la calle.*"),fb:t("Narrative is protection: a person known is a person safer.","El relato es protección: una persona conocida es una persona más segura.")}
+  ]}
+]},
+{title:t("The Afterward","El después"),
+ date:t("Paris, 1828","París, 1828"),
+ intro:t("1828. You are older, decorated, and done with experiments. One loose end remains, tending a garden in Paris.","1828. Usted es mayor, condecorado, y ha terminado con los experimentos. Queda un cabo suelto, cuidando un jardín en París."),
+ close:t("The reports stay in print. The method spreads. And in a garden in Paris, walnut trees outgrow the wall.","Los informes siguen en imprenta. El método se extiende. Y en un jardín de París, los nogales superan el muro."),
+ nodes:[
+ {ana:t("*Twenty years on, you visit unannounced. A calm man tends the garden at the school, gray at the temples. He looks up, and signs your name.*","*Veinte años después, usted visita sin avisar. Un hombre tranquilo cuida el jardín de la escuela, con canas en las sienes. Levanta la vista, y signa su nombre.*"),
+  ch:[
+  {txt:t("Sign back. Sit with him in the garden, no tests, no notes. Just two old friends.","Signe de vuelta. Siéntese con él en el jardín, sin pruebas, sin notas. Solo dos viejos amigos."),d:{r:2,i:1,e:1,s:1},rep:t("*You sit an hour. He shows you the walnut trees, taller than the wall now. He planted them.*","*Se sienta una hora. Él le muestra los nogales, ya más altos que el muro. Los plantó él.*"),fb:t("The relationship outlasted the experiment. That was the real result.","La relación sobrevivió al experimento. Ese fue el verdadero resultado.")},
+  {txt:t("Take the chance for one last assessment; the long-term record is priceless to science.","Aproveche para una última evaluación; el registro a largo plazo no tiene precio para la ciencia."),d:{r:0,i:-1,e:-1,s:0},rep:t("*He tolerates your questions politely, and something in the garden goes quiet.*","*Él tolera sus preguntas cortésmente, y algo en el jardín se silencia.*"),fb:t("Even now, you nearly chose the specimen over the man.","Incluso ahora, casi elige al espécimen sobre el hombre.")},
+  {txt:t("Leave without being seen; some doors should not be reopened.","Váyase sin ser visto; algunas puertas no deben reabrirse."),d:{r:-1,i:0,e:0,s:0},rep:t("*You write Guérin instead. She writes back: 'He asks for you sometimes.'*","*Escribe a Guérin en su lugar. Ella responde: 'Pregunta por usted a veces.'*"),fb:t("Protection and abandonment can look identical from the outside.","La protección y el abandono pueden verse idénticos desde fuera.")}
+  ],
+  chx:[
+  {txt:t("Ask him, in signs, what he remembers. Write it down.","Pregúntele, con signos, qué recuerda. Anótelo."),d:{r:1,i:1,e:0,s:0},rep:t("*He signs: snow. Milk. Mother Guérin. The window. You close the notebook slowly.*","*Él signa: nieve. Leche. Madre Guérin. La ventana. Usted cierra el cuaderno despacio.*"),fb:t("His own account: sensation, sustenance, love, longing. The case in four words.","Su propio relato: sensación, sustento, amor, anhelo. El caso en cuatro palabras.")},
+  {txt:t("Bring him walnuts, the old password.","Tráigale nueces, la vieja contraseña."),d:{r:1,i:0,e:0,s:1},rep:t("*He cracks one, splits it exactly in two, and hands you half. You eat together, like the first year.*","*Él abre una, la parte exactamente en dos, y le da la mitad. Comen juntos, como el primer año.*"),fb:t("Some protocols are written in shells.","Algunos protocolos se escriben en cáscaras.")}
+  ]},
+ {ana:t("*A young teacher, Édouard Séguin, asks to study your methods. He is brilliant, impatient, and calls your reports 'too humble'.*","*Un joven maestro, Édouard Séguin, pide estudiar sus métodos. Es brillante, impaciente, y llama a sus informes 'demasiado humildes'.*"),unlock:["seguin"],
+  ch:[
+  {txt:t("Give him everything: notes, failures, the boy's file. Methods belong to the next teacher.","Déle todo: notas, fracasos, el expediente del niño. Los métodos pertenecen al siguiente maestro."),d:{r:1,i:2,e:2,s:0},rep:t("*Séguin carries the method to thousands of children, and credits Itard at every step.*","*Séguin lleva el método a miles de niños, y da crédito a Itard a cada paso.*"),fb:t("The real legacy: your humility handed the field its foundation. Montessori followed him.","El verdadero legado: su humildad entregó al campo su fundamento. Montessori lo siguió.")},
+  {txt:t("Warn him off; the boy's file is not a starter kit for careers.","Adviértale; el expediente del niño no es un kit para hacer carrera."),d:{r:0,i:-1,e:0,s:0},rep:t("*He goes anyway, and reinvents half your mistakes the hard way.*","*Él va igualmente, y reinventa la mitad de sus errores por la vía difícil.*"),fb:t("Hoarded knowledge protects pride, not patients.","El conocimiento acaparado protege el orgullo, no a los pacientes.")},
+  {txt:t("Test him first: let him work a month with Victor, then judge.","Pruébelo primero: que trabaje un mes con Victor, y luego juzgue."),d:{r:1,i:1,e:1,s:0},rep:t("*The boy likes him. The month becomes an apprenticeship no lecture could give.*","*El niño le toma afecto. El mes se vuelve un aprendizaje que ninguna clase daría.*"),fb:t("Supervised practice selects and teaches better than any interview.","La práctica supervisada selecciona y enseña mejor que cualquier entrevista.")}
+  ],
+  chx:[
+  {txt:t("Make him read the failures first, before the methods.","Oblíguelo a leer primero los fracasos, antes que los métodos."),d:{r:0,i:2,e:1,s:0},rep:t("*He protests, reads, and returns quieter and better.*","*Él protesta, lee, y vuelve más callado y mejor.*"),fb:t("Failure chapters are the parts that travel.","Los capítulos de fracasos son las partes que viajan.")},
+  {txt:t("Ask Guérin to judge him; she knows the work better than any of you.","Pida a Guérin que lo juzgue; ella conoce el trabajo mejor que ninguno."),d:{r:1,i:0,e:1,s:0},rep:t("*She watches him one afternoon: 'He listens. He may stay.'*","*Ella lo observa una tarde: 'Escucha. Puede quedarse.'*"),fb:t("The best examiner in the building never wrote a report.","La mejor examinadora del edificio nunca escribió un informe.")}
+  ]},
+ {ana:t("*At the end, alone in your study, you reread both reports. A student asks you the final question: was the experiment worth the boy's five years?*","*Al final, solo en su estudio, usted relee ambos informes. Un estudiante le hace la pregunta final: ¿valió el experimento los cinco años del niño?*"),final:true,
+  ch:[
+  {txt:t("Ask the only judge who matters: he is fed, loved, useful, calm. Ask Victor, and he signs yes.","Pregunte al único juez que importa: está alimentado, amado, es útil, está en calma. Pregunte a Victor, y él signa que sí."),d:{r:2,i:2,e:1,s:1},rep:t("*The student writes it down. Somewhere, a walnut tree keeps growing past a wall.*","*El estudiante lo anota. En algún lugar, un nogal sigue creciendo sobre un muro.*"),fb:t("Outcome as the patient lives it: the measure that outlasts every committee.","El resultado tal como lo vive el paciente: la medida que sobrevive a todo comité.")},
+  {txt:t("Yes: science advanced, and that justifies the cost.","Sí: la ciencia avanzó, y eso justifica el costo."),d:{r:-1,i:0,e:-1,s:0},rep:t("*The student nods, and you hear how it sounds, too late.*","*El estudiante asiente, y usted oye cómo suena, demasiado tarde.*"),fb:t("When the field advances and the person is merely spent, the arithmetic is wrong.","Cuando el campo avanza y la persona queda simplemente gastada, la aritmética está mal.")},
+  {txt:t("No: he would have been happier in his forest, and you know it.","No: habría sido más feliz en su bosque, y usted lo sabe."),d:{r:0,i:-1,e:-1,s:0},rep:t("*Perhaps. But the forest was not on offer; the foundling hospital was. You answered the world as it was.*","*Quizá. Pero el bosque no estaba en oferta; el hospicio sí. Usted respondió al mundo tal como era.*"),fb:t("Regret is honest, but compare against the real alternatives, not the imagined ones.","El arrepentimiento es honesto, pero compárelo con las alternativas reales, no las imaginadas.")}
+  ],
+  chx:[
+  {txt:t("Worth it if it shortened the next child's road. Only that.","Valió la pena si acortó el camino del siguiente niño. Solo eso."),d:{r:1,i:2,e:1,s:0},rep:t("*It did. It still does.*","*Lo hizo. Aún lo hace.*"),fb:t("The case's worth is measured in other children's lives.","El valor del caso se mide en las vidas de otros niños.")},
+  {txt:t("The question is wrong. He was not the experiment. The method was. He was the teacher.","La pregunta está mal. Él no era el experimento. El método lo era. Él era el maestro."),d:{r:1,i:2,e:1,s:0},rep:t("*The student looks up from the notebook. That answer goes in your final edition.*","*El estudiante levanta la vista del cuaderno. Esa respuesta va en su edición final.*"),fb:t("The whole field of special education stands on that inversion.","Todo el campo de la educación especial se sostiene sobre esa inversión.")}
+  ]}
+]}];
+
+var ENDS={
+oversold:{k:"oversold",title:t("THE TRIUMPH, OVERSTATED","EL TRIUNFO, EXAGERADO"),body:t("You declare the wild boy transformed and the Academy applauds. The fame is real; the transformation is not. Victor's life continues unchanged, and your report misleads the teachers who follow. Itard chose honesty instead.","Declaras al niño salvaje transformado y la Academia aplaude. La fama es real; la transformación no. La vida de Victor sigue igual, y tu informe engaña a los maestros que vienen después. Itard eligió la honestidad.")},
+vigil:{k:"vigil",title:t("THE EXPERIMENT AT ANY COST","EL EXPERIMENTO A TODA COSTA"),body:t("The methods hardened into drills, and the boy into a specimen. He was measured, displayed, and managed, and what he could have been was lost in what he was used for. The era made this mistake constantly.","Los métodos se endurecieron en ejercicios, y el niño en un espécimen. Fue medido, exhibido y manejado, y lo que pudo ser se perdió en aquello para lo que fue usado. La época cometía este error constantemente.")},
+handoff:{k:"handoff",title:t("THE GOOD-ENOUGH LIFE","LA VIDA SUFICIENTEMENTE BUENA"),body:t("You found the honest middle: real limits, real gains, a real life. Victor lives quietly with Madame Guérin, gardening, loved, and your reports, failures included, found special education. Séguin and Montessori build on them.","Encontraste el punto medio honesto: límites reales, logros reales, una vida real. Victor vive tranquilo con Madame Guérin, en el jardín, amado, y tus informes, fracasos incluidos, fundan la educación especial. Séguin y Montessori construyen sobre ellos.")},
+road:{k:"road",title:t("THE LONG MIDDLE","EL LARGO MEDIO"),body:t("Some choices helped, some cost. Victor's life is smaller than your hopes and larger than the ward that awaited him. The record you leave is useful in proportion to its honesty.","Algunas decisiones ayudaron, otras costaron. La vida de Victor es menor que tus esperanzas y mayor que la sala que le esperaba. El registro que dejas es útil en proporción a su honestidad.")}
+};
+
+var FACTS={
+base:{tab:"case",t:t("The boy: called 'the wild boy of Aveyron'. About 12 years old. Found in the forests of southern France. Cannot speak. Scarred, nocturnal, acute senses.","El niño: llamado 'el niño salvaje de Aveyron'. Unos 12 años. Hallado en los bosques del sur de Francia. No habla. Cicatrices, hábitos nocturnos, sentidos agudos.")},
+role:{tab:"case",t:t("You: Dr. Jean-Marc Itard, 25, new physician at the National Institution for Deaf-Mutes, Paris. Simplified retelling of real events.","Tú: Dr. Jean-Marc Itard, 25, médico nuevo de la Institución Nacional de Sordomudos, París. Relato simplificado de hechos reales.")},
+deafq:{tab:"obs",t:t("First question on every desk: deaf, 'idiot', or wild? The answer changes everything.","Primera pregunta en cada mesa: ¿sordo, 'idiota' o salvaje? La respuesta lo cambia todo.")},
+spectacle:{tab:"case",t:t("Paris is fascinated. Crowds and newspapers want a look at 'the wild boy'.","París está fascinada. Multitudes y periódicos quieren ver al 'niño salvaje'.")},
+guerin:{tab:"case",t:t("Madame Guérin, the housekeeper, becomes his caregiver and stays for decades.","Madame Guérin, el ama de llaves, se convierte en su cuidadora y se queda décadas.")},
+snow:{tab:"obs",t:t("He loves snow, wind, rain, heights. He seeks sensation, not company. Yet.","Ama la nieve, el viento, la lluvia, las alturas. Busca sensación, no compañía. Aún.")},
+table:{tab:"obs",t:t("He eats crouched, with his hands, fast. He has never used a plate.","Come agachado, con las manos, rápido. Nunca ha usado un plato.")},
+night:{tab:"obs",t:t("Bad nights: rocking, wailing. They follow days of force and crowds.","Noches malas: se mece, aúlla. Siguen a días de fuerza y multitudes.")},
+milk:{tab:"obs",t:t("His first deliberate communication: he brought the card LAIT to ask for milk.","Su primera comunicación deliberada: trajo la tarjeta LAIT para pedir leche.")},
+pinel:{tab:"case",t:t("Philippe Pinel, the era's leading alienist, judged the boy incurable in 1800.","Philippe Pinel, el principal alienista de la época, juzgó al niño incurable en 1800.")},
+academy:{tab:"case",t:t("The Academy of Sciences watches the experiment and expects a verdict.","La Academia de Ciencias observa el experimento y espera un veredicto.")},
+odieu:{tab:"obs",t:t("He has uttered two sounds ever: 'O Dieu!' and, later, 'lait', rarely.","Solo ha emitido dos sonidos jamás: '¡O Dieu!' y, luego, 'lait', rara vez.")},
+puberty:{tab:"case",t:t("1806: adolescence brings storms of frustration.","1806: la adolescencia trae tormentas de frustración.")},
+pension:{tab:"obs",t:t("Madame Guérin is aging. Victor's future needs paperwork, not promises.","Madame Guérin envejece. El futuro de Victor necesita papeles, no promesas.")},
+seguin:{tab:"case",t:t("Édouard Séguin, a young teacher, will carry Itard's methods worldwide.","Édouard Séguin, un joven maestro, llevará los métodos de Itard por el mundo.")},
+legacy:{tab:"obs",t:t("Later readers of Itard's reports: Séguin, then Maria Montessori.","Lectores posteriores de los informes de Itard: Séguin, luego Maria Montessori.")}
+};
+var BASE_FACTS=["base","role"];
+var TERMS=[
+[t("Feral child","Niño salvaje"),t("A child reported to have grown up isolated from human contact. Very few verified cases exist; many had hidden disabilities or abuse.","Un niño que se dice creció aislado del contacto humano. Existen muy pocos casos verificados; muchos tenían discapacidades o maltrato ocultos.")],
+[t("Sensory education","Educación sensorial"),t("Teaching that begins by training the senses (touch, taste, sound) before abstract skills. Itard pioneered it; Montessori extended it.","Enseñanza que empieza entrenando los sentidos (tacto, gusto, oído) antes que las habilidades abstractas. Itard la pioneó; Montessori la extendió.")],
+[t("Individualized instruction","Enseñanza individualizada"),t("Lessons fitted to one learner's current abilities, interests and pace, instead of a fixed class curriculum.","Lecciones ajustadas a las habilidades, intereses y ritmo actuales de un aprendiz, en vez de un currículo fijo de clase.")],
+[t("Assent","Asentimiento"),t("A person's agreement, at their level of understanding, when full informed consent is not possible. Seeking it respects the person.","El acuerdo de una persona, a su nivel de comprensión, cuando el consentimiento informado completo no es posible. Buscarlo respeta a la persona.")],
+[t("Regression","Regresión"),t("Temporary loss of skills after disruption (illness, change, stress). Usually reversible with patient re-teaching.","Pérdida temporal de habilidades tras una interrupción (enfermedad, cambio, estrés). Suele ser reversible con reenseñanza paciente.")],
+[t("Nature versus nurture","Naturaleza frente a crianza"),t("The old question of how much of us is born versus made. Victor's case was its first famous experiment, and it answered: both, tangled.","La vieja pregunta de cuánto de nosotros nace y cuánto se hace. El caso de Victor fue su primer experimento famoso, y respondió: ambos, entrelazados.")],
+[t("Restraint","Sujeción"),t("Physically holding a person to prevent movement. Routine restraint was standard in 1800s asylums and is now a last resort with strict limits.","Sujetar físicamente a una persona para impedir su movimiento. La sujeción rutinaria era estándar en los manicomios de 1800 y hoy es último recurso con límites estrictos.")],
+[t("Scaffolding","Andamiaje"),t("Temporary support that fades as skill grows. Guérin's constant presence was scaffolding for Victor's independence.","Apoyo temporal que se retira a medida que crece la habilidad. La presencia constante de Guérin fue andamiaje para la independencia de Victor.")]
+];
+var DEBRIEF=[
+t("The boy was real. He emerged from the Aveyron woods in southern France and was captured for good in 1800, aged about twelve. His origins were never known.","El niño fue real. Surgió de los bosques de Aveyron, en el sur de Francia, y fue capturado definitivamente en 1800, con unos doce años. Sus orígenes nunca se conocieron."),
+t("Pinel and other experts judged him incurable. Itard, about 25 and newly appointed, chose to try anyway, with five written aims.","Pinel y otros expertos lo juzgaron incurable. Itard, de unos 25 años y recién nombrado, eligió intentarlo igual, con cinco metas escritas."),
+t("Madame Guérin, the housekeeper, became his lifelong caregiver. Itard named the boy Victor.","Madame Guérin, el ama de llaves, se convirtió en su cuidadora de por vida. Itard llamó al niño Victor."),
+t("Victor never learned to speak. He learned routines, signs, and some written words, and lived quietly with Guérin, gardening, until his death in 1828.","Victor nunca aprendió a hablar. Aprendió rutinas, signos y algunas palabras escritas, y vivió tranquilo con Guérin, en el jardín, hasta su muerte en 1828."),
+t("Itard published honest reports (1801 and 1806) admitting the limits. They founded modern special education: Séguin systematized the methods, and Maria Montessori cited Itard as a foundation.","Itard publicó informes honestos (1801 y 1806) admitiendo los límites. Fundaron la educación especial moderna: Séguin sistematizó los métodos, y Maria Montessori citó a Itard como fundamento."),
+t("Debate continues: was Victor truly feral, or abandoned and disabled? Many historians lean toward the latter. This game keeps the historical framing with that caveat.","El debate continúa: ¿fue Victor realmente salvaje, o abandonado y discapacitado? Muchos historiadores se inclinan por lo segundo. Este juego mantiene el encuadre histórico con esa salvedad.")
+];
+var SOURCES=t("Reading: Jean-Marc Itard, 'De l'education d'un homme sauvage' (1801) and the 1806 report; in English, 'The Wild Boy of Aveyron'. Harlan Lane, 'The Wild Boy of Aveyron' (1976). Uta Frith, 'Autism: Explaining the Enigma' (1989). Thierry Gineste, 'Victor de l'Aveyron' (2004).","Lecturas: Jean-Marc Itard, 'De l'education d'un homme sauvage' (1801) y el informe de 1806; en inglés, 'The Wild Boy of Aveyron'. Harlan Lane, 'The Wild Boy of Aveyron' (1976). Uta Frith, 'Autism: Explaining the Enigma' (1989). Thierry Gineste, 'Victor de l'Aveyron' (2004).");
+
+(function(){
+"use strict";
+var LANG="";try{LANG=localStorage.getItem("ao-lang")||""}catch(e){}
+var lq=location.search.match(/[?&]lang=(en|es)/);if(lq)LANG=lq[1];
+if(!LANG)LANG="en";
+var FAST=/[?&]fast=1/.test(location.search);
+function L(p){return p[LANG==="es"?1:0]}
+var UI={
+title:["CASE FILE 02: THE WILD BOY","CASO 02: EL NIÑO SALVAJE"],
+sub:["A PSYCHOLOGY TRAINING SIMULATION // COMPLEX CASES","UNA SIMULACIÓN DE ENTRENAMIENTO EN PSICOLOGÍA // CASOS COMPLEJOS"],
+bar:["SECURE TELEHEALTH CHAT","CHAT SEGURO DE TELESALUD"],
+sess:["Session","Sesión"],of:["of","de"],
+sound:["sound: ","sonido: "],on:["on","sí"],off:["off","no"],
+fileTitle:["CASE FILE","EXPEDIENTE"],
+tabs:[["Case","Caso"],["Observed","Observado"],["Notes","Notas"],["Terms","Términos"]],
+noObs:["Nothing observed yet.","Todavía no hay observaciones."],
+noNotes:["Your choices will be logged here.","Tus decisiones se anotarán aqui."],
+begin:["Begin session 1","Comenzar sesión 1"],
+next:["Begin session ","Comenzar sesión "],
+finish:["See your report card","Ver tu informe final"],
+intro1:["Complex cases are how psychologists learn. In this game you take on a real historical case, step by step, and get a report card at the end on how you did.","Los casos complejos son como aprenden los psicólogos. En este juego tomas un caso histórico real, paso a paso, y al final recibes un informe sobre tu desempeño."],
+disc:["EDUCATIONAL SIMULATION, NOT CLINICAL TRAINING. It simplifies real history and is not a substitute for supervised practice. It touches on child abandonment, disability and institutional care. Telehealth chat is a modern stand-in for 1800 field notes.","SIMULACIÓN EDUCATIVA, NO ENTRENAMIENTO CLÍNICO. Simplifica la historia real y no sustituye la práctica supervisada. Toca temas de abandono infantil, discapacidad e internamiento. El chat de telesalud es un sustituto moderno de las notas de campo de 1800."],
+status:["connected // encrypted","conectada // cifrada"],
+typing:["Victor is there...","Victor está ahí..."],
+you:["You (Dr. Itard)","Tú (Dr. Itard)"],ana:["Victor","Victor"],
+sup:["SUPERVISOR","SUPERVISOR"],
+dim:{r:["Rapport","Vínculo"],i:["Insight","Comprensión"],e:["Ethics and boundaries","Ética y límites"],s:["Care and safety","Cuidado y seguridad"]},
+report:["REPORT CARD","INFORME FINAL"],grade:["Overall grade","Nota general"],
+glabel:{A:["Excellent practice","Práctica excelente"],B:["Strong practice","Práctica sólida"],C:["Developing","En desarrollo"],D:["Needs more practice","Necesita más práctica"]},
+ending:["Ending","Final"],
+strong:["Your strongest moments","Tus mejores momentos"],work:["Where to grow","Dónde crecer"],
+real:["WHAT REALLY HAPPENED","LO QUE REALMENTE OCURRIÓ"],
+again:["Play again","Jugar de nuevo"],
+endsSeen:["Endings found: ","Finales encontrados: "],
+foot:["Educational simulation, not clinical training. Real history, simplified. MIT licensed, free to use, just credit RickintheBox.","Simulación educativa, no entrenamiento clínico. Historia real, simplificada. Licencia MIT, de uso libre, solo da crédito a RickintheBox."],
+hint:["Tip: press 1, 2 or 3 to choose.","Consejo: pulsa 1, 2 o 3 para elegir."],
+hintH:["Tip: press 1 to 5 to choose.","Consejo: pulsa del 1 al 5 para elegir."],
+diffTitle:["DIFFICULTY","DIFICULTAD"],
+diffN:["Normal: the original case, 3 options per decision","Normal: el caso original, 3 opciones por decisión"],
+diffH:["Hard: 5 options per decision, subtler traps","Difícil: 5 opciones por decisión, trampas más sutiles"],
+ver:["two difficulties, seven sessions","dos dificultades, siete sesiones"],
+cont:["Continue saved game, Session ","Continuar partida guardada, sesión "],
+savedNote:["progress saves in this browser","el progreso se guarda en este navegador"],
+v1:["also in the series: CASE FILE 01: ANNA O.","también en la serie: CASO 01: ANNA O."],
+langset:["Language: English.","Idioma: español."],
+moodN:["steady","estable"],moodA:["anxious","ansiosa"],moodT:["trusting","confiada"],moodW:["withdrawn","retraída"]
+};
+var $=function(i){return document.getElementById(i)};
+var S,LOG,TAB=0,PEND=null,BEST=null,SEEN={};
+try{BEST=localStorage.getItem("ao-best")||null}catch(e){}
+try{SEEN=JSON.parse(localStorage.getItem("ao-ends")||"{}")}catch(e){}
+function u(k){return UI[k][LANG==="es"?1:0]}
+function nGame(){var df=S&&S.diff?S.diff:"normal";S={si:0,ni:0,sc:{r:0,i:0,e:0,s:0},facts:{},picks:[],done:false,busy:false,mood:"n",diff:df};BASE_FACTS.forEach(function(f){S.facts[f]=1});LOG=[];PEND=null}
+function clist(si,ni){var nd=SES[si].nodes[ni],ch=nd.ch;if(S&&S.diff==="hard"){var x=nd.chx||CHX[(si+1)+":"+(ni+1)]||[];if(x.length>=2)return [ch[0],x[0],ch[1],x[1],ch[2]]}return ch}
+/* audio */
+var AU={ctx:null,muted:false};try{AU.muted=localStorage.getItem("ao-muted")==="1"}catch(e){}
+function auStart(){if(AU.ctx)return;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AU.ctx=new C();AU.master=AU.ctx.createGain();AU.master.gain.value=AU.muted?0:0.5;AU.master.connect(AU.ctx.destination)}catch(e){AU.ctx=null}}
+function beep(fr,dur,vol,type,at){if(!AU.ctx||AU.muted)return;try{var c=AU.ctx,t0=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.value=fr;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol||0.05,t0+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g);g.connect(AU.master);o.start(t0);o.stop(t0+dur+0.02)}catch(e){}}
+function sfx(k){if(k==="msg"){beep(660,0.09,0.05);beep(880,0.12,0.04,"sine",0.08)}else if(k==="send"){beep(440,0.07,0.04,"triangle")}else if(k==="good"){beep(523,0.1,0.04);beep(784,0.16,0.04,"sine",0.1)}else if(k==="bad"){beep(220,0.2,0.04,"sawtooth")}else if(k==="end"){beep(392,0.2,0.05);beep(523,0.2,0.05,"sine",0.2);beep(659,0.4,0.05,"sine",0.4)}}
+function setMute(m){AU.muted=m;try{localStorage.setItem("ao-muted",m?"1":"0")}catch(e){}$("mute").textContent=u("sound")+u(m?"off":"on");$("mute").setAttribute("aria-pressed",m?"true":"false");if(AU.master)AU.master.gain.value=m?0:0.5}
+/* helpers */
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function add(entry){LOG.push(entry);drawLine(entry);scr()}
+function scr(){var c=$("chat");c.scrollTop=c.scrollHeight}
+function fmtD(d){var o=[];["r","i","e","s"].forEach(function(k){if(d[k])o.push(L(UI.dim[k])+" "+(d[k]>0?"+":"")+d[k])});return o.join("  ")}
+function drawLine(x){var c=$("chat"),b;
+if(x.k==="sys"){b=el("div","sys",L(x.t))}
+else if(x.k==="narr"){b=el("div","narr",L(x.t))}
+else if(x.k==="ana"||x.k==="you"){b=el("div","msg "+x.k);b.appendChild(el("div","who",(x.k==="ana"?u("ana"):u("you"))+" // "+x.time));b.appendChild(el("div","bub",L(x.t)))}
+else if(x.k==="sup"){b=el("div","sup");b.appendChild(el("span","tag",u("sup")+": "));b.appendChild(el("span","",L(x.t)));b.appendChild(el("div","dl",fmtD(x.d)))}
+if(b){x.node=b;c.appendChild(b)}}
+function redraw(){var c=$("chat");c.textContent="";LOG.forEach(drawLine);scr()}
+var CLOCK=19*60+5;
+function tm(){CLOCK+=2+Math.floor(Math.random()*3);var h=Math.floor(CLOCK/60)%24,m=CLOCK%60;return (h<10?"0":"")+h+":"+(m<10?"0":"")+m}
+function wait(ms,fn){S.busy=true;setTimeout(function(){fn()},FAST?20:ms)}
+function typing(on){var t=$("typing");t.textContent=on?u("typing"):"";t.style.visibility=on?"visible":"hidden"}
+function setMood(){var m=S.mood,txt=m==="t"?u("moodT"):m==="a"?u("moodA"):m==="w"?u("moodW"):u("moodN");$("mood").textContent=txt}
+function updHead(){var si=Math.min(S.si,SES.length-1);$("sessline").textContent=S.started?u("sess")+" "+(si+1)+" "+u("of")+" "+SES.length+" // "+L(SES[si].title):u("status");$("av").className="av m"+S.mood;setMood()}
+function moodFrom(){var p=S.sc.r;S.mood=p>=4?"t":p<=-2?"w":(S.sc.s<=-2?"a":"n")}
+/* case file */
+function drawFile(){var tabs=$("tabs"),p=$("pane");tabs.textContent="";UI.tabs.forEach(function(tb,i){var b=el("button",i===TAB?"on":"",L(tb));b.type="button";b.addEventListener("click",function(){TAB=i;drawFile()});tabs.appendChild(b)});
+p.textContent="";
+if(TAB===0||TAB===1){var tab=TAB===0?"case":"obs",n=0;Object.keys(FACTS).forEach(function(k){if(S.facts[k]&&FACTS[k].tab===tab){n++;p.appendChild(el("p","fact",L(FACTS[k].t)))}});if(!n)p.appendChild(el("p","dim",u("noObs")))}
+else if(TAB===2){if(!S.picks.length)p.appendChild(el("p","dim",u("noNotes")));S.picks.forEach(function(pk){var ch=clist(pk.s,pk.n)[pk.c];p.appendChild(el("p","fact",(pk.s+1)+"."+(pk.n+1)+"  "+L(ch.txt)))})}
+else{TERMS.forEach(function(tm){var d=el("div","term");d.appendChild(el("b","",L(tm[0])));d.appendChild(el("span","",L(tm[1])));p.appendChild(d)})}}
+/* flow */
+function drawChoices(){var c=$("choices");c.textContent="";if(!PEND)return;
+if(PEND.t==="choices"){clist(S.si,S.ni).forEach(function(ch,i){var b=el("button","choice");b.type="button";b.appendChild(el("span","num",String(i+1)));b.appendChild(el("span","",L(ch.txt)));b.addEventListener("click",function(){choose(i)});c.appendChild(b)});c.appendChild(el("div","hint",u(S.diff==="hard"?"hintH":"hint")))}
+else{var b=el("button","choice big");b.type="button";b.textContent=PEND.label();b.addEventListener("click",PEND.go);c.appendChild(b)}}
+function startSession(){var se=SES[S.si];S.started=true;add({k:"sys",t:[se.date[0]+" // "+se.title[0],se.date[1]+" // "+se.title[1]]});add({k:"narr",t:se.intro});S.ni=0;updHead();showNode()}
+function showNode(){var nd=SES[S.si].nodes[S.ni];PEND=null;drawChoices();typing(true);wait(900,function(){typing(false);add({k:"ana",t:nd.ana,time:tm()});sfx("msg");(nd.unlock||[]).forEach(function(f){S.facts[f]=1});drawFile();PEND={t:"choices"};S.busy=false;drawChoices();saveGame()})}
+function choose(i){if(S.busy||!PEND||PEND.t!=="choices")return;S.busy=true;auStart();var se=SES[S.si],nd=se.nodes[S.ni],ch=clist(S.si,S.ni)[i];PEND=null;drawChoices();sfx("send");
+S.picks.push({s:S.si,n:S.ni,c:i});add({k:"you",t:ch.txt,time:tm()});
+["r","i","e","s"].forEach(function(k){S.sc[k]+=ch.d[k]});(ch.fact||[]).forEach(function(f){S.facts[f]=1});moodFrom();updHead();drawFile();
+typing(true);wait(1100,function(){typing(false);add({k:"ana",t:ch.rep,time:tm()});sfx("msg");
+var tot=ch.d.r+ch.d.i+ch.d.e+ch.d.s;
+wait(500,function(){add({k:"sup",t:ch.fb,d:ch.d});sfx(tot>=3?"good":tot<=-1?"bad":"msg");
+wait(700,function(){advance()})})})}
+function advance(){var se=SES[S.si];S.busy=false;
+var lp=S.picks[S.picks.length-1];if(lp&&clist(lp.s,lp.n)[lp.c].os){add({k:"narr",t:se.close});PEND={t:"end",label:function(){return u("finish")},go:function(){showReport()}};drawChoices();return}
+if(S.ni<se.nodes.length-1){S.ni++;showNode();return}
+add({k:"narr",t:se.close});
+if(S.si<SES.length-1){PEND={t:"next",label:function(){return u("next")+(S.si+2)},go:function(){S.si++;startSession()}};drawChoices()}
+else{PEND={t:"end",label:function(){return u("finish")},go:function(){showReport()}};drawChoices()}}
+/* report */
+function range(){var mn={r:0,i:0,e:0,s:0},mx={r:0,i:0,e:0,s:0};SES.forEach(function(se,si){se.nodes.forEach(function(nd,ni){["r","i","e","s"].forEach(function(k){var v=clist(si,ni).map(function(c){return c.d[k]});mn[k]+=Math.min.apply(null,v);mx[k]+=Math.max.apply(null,v)})})});return {mn:mn,mx:mx}}
+function pct(){var rg=range(),o={};["r","i","e","s"].forEach(function(k){o[k]=Math.round(100*(S.sc[k]-rg.mn[k])/(rg.mx[k]-rg.mn[k]))});return o}
+function pickEnd(p,ov){var last=S.picks[S.picks.length-1];if(last&&clist(last.s,last.n)[last.c].os)return "oversold";if(p.e<45||p.s<45)return "vigil";if(ov>=72)return "handoff";return "road"}
+function gradeOf(ov){return ov>=85?"A":ov>=70?"B":ov>=55?"C":"D"}
+function showReport(){clearSave();S.done=true;PEND=null;drawChoices();var p=pct(),ov=Math.round((p.r+p.i+p.e+p.s)/4),g=gradeOf(ov),ek=pickEnd(p,ov);
+SEEN[ek]=1;try{localStorage.setItem("ao-ends",JSON.stringify(SEEN));var order="DCBA";if(!BEST||order.indexOf(g)>order.indexOf(BEST)){BEST=g;localStorage.setItem("ao-best",g)}}catch(e){}
+S.report={p:p,ov:ov,g:g,ek:ek};sfx("end");drawReport()}
+function drawReport(){var R=S.report;if(!R)return;var c=$("chat");c.textContent="";var w=el("div","rep");
+w.appendChild(el("h2","",u("report")));
+var top=el("div","top");var gr=el("div","grade",R.g);top.appendChild(gr);var gt=el("div","");gt.appendChild(el("div","gl",u("grade")+": "+R.ov+"/100"));gt.appendChild(el("div","gn",L(UI.glabel[R.g])));top.appendChild(gt);w.appendChild(top);
+["r","i","e","s"].forEach(function(k){var row=el("div","bar2");row.appendChild(el("span","bl",L(UI.dim[k])));var tr=el("span","tr");var fl=el("span","fl");fl.style.width=R.p[k]+"%";tr.appendChild(fl);row.appendChild(tr);row.appendChild(el("span","bv",R.p[k]+"%"));w.appendChild(row)});
+var en=ENDS[R.ek];w.appendChild(el("h3","",u("ending")+": "+L(en.title)));w.appendChild(el("p","",L(en.body)));
+var sc=S.picks.map(function(pk){var ch=clist(pk.s,pk.n)[pk.c];return {t:ch.d.r+ch.d.i+ch.d.e+ch.d.s,fb:ch.fb,at:(pk.s+1)+"."+(pk.n+1)}});
+var best=sc.slice().sort(function(a,b){return b.t-a.t}).filter(function(x){return x.t>=3}).slice(0,3),low=sc.slice().sort(function(a,b){return a.t-b.t}).filter(function(x){return x.t<=0}).slice(0,3);
+function list(h,a){if(!a.length)return;w.appendChild(el("h3","",h));var ul=el("ul","");a.forEach(function(x){ul.appendChild(el("li","",x.at+"  "+L(x.fb)))});w.appendChild(ul)}
+list(u("strong"),best);list(u("work"),low);
+w.appendChild(el("h3","",u("real")));var ul2=el("ul","");DEBRIEF.forEach(function(d){ul2.appendChild(el("li","",L(d)))});w.appendChild(ul2);
+w.appendChild(el("p","dim",L(SOURCES)));
+var n=Object.keys(SEEN).length;w.appendChild(el("p","dim",u("endsSeen")+n+"/4"));
+var b=el("button","choice big",u("again"));b.type="button";b.addEventListener("click",function(){nGame();TAB=0;S.started=false;drawStart();drawFile();updHead()});w.appendChild(b);
+c.appendChild(w);c.scrollTop=0}
+function saveGame(){if(!S.started||S.done)return;try{localStorage.setItem("ao-save",JSON.stringify({si:S.si,ni:S.ni,sc:S.sc,facts:S.facts,picks:S.picks,mood:S.mood,diff:S.diff}))}catch(e){}}
+function loadSave(){try{var v=JSON.parse(localStorage.getItem("ao-save")||"null");if(v&&typeof v.si==="number"&&SES[v.si]&&SES[v.si].nodes[v.ni])return v}catch(e){}return null}
+function clearSave(){try{localStorage.removeItem("ao-save")}catch(e){}}
+function rebuild(){for(var s=0;s<=S.si;s++){var se=SES[s];add({k:"sys",t:[se.date[0]+" // "+se.title[0],se.date[1]+" // "+se.title[1]]});add({k:"narr",t:se.intro});var lim=s===S.si?S.ni:se.nodes.length;
+for(var n=0;n<lim;n++){var nd=se.nodes[n];add({k:"ana",t:nd.ana,time:tm()});var pk=null;S.picks.forEach(function(p){if(p.s===s&&p.n===n)pk=p});if(pk){var ch=clist(s,n)[pk.c];add({k:"you",t:ch.txt,time:tm()});add({k:"ana",t:ch.rep,time:tm()});add({k:"sup",t:ch.fb,d:ch.d})}}
+if(s<S.si)add({k:"narr",t:se.close})}}
+function restore(sv){S={si:sv.si,ni:sv.ni,sc:sv.sc,facts:sv.facts,picks:sv.picks,done:false,busy:false,mood:sv.mood||"n",diff:sv.diff||"normal",started:true};LOG=[];var cc=$("chat");cc.textContent="";rebuild();updHead();drawFile();showNode()}
+function drawStart(){var c=$("chat");c.textContent="";typing(false);var w=el("div","start");w.appendChild(el("h2","",u("title")));w.appendChild(el("p","",u("intro1")));w.appendChild(el("p","dim",u("ver")+". "+u("savedNote")+"."));w.appendChild(el("p","disc",u("disc")));if(BEST)w.appendChild(el("p","dim",(LANG==="es"?"Mejor nota: ":"Best grade: ")+BEST));
+w.appendChild(el("h3","",u("diffTitle")));
+[["normal","diffN"],["hard","diffH"]].forEach(function(pair){var b=el("button","choice big",u(pair[1]));b.type="button";b.addEventListener("click",function(){S.diff=pair[0];auStart();var cc=$("chat");cc.textContent="";startSession()});w.appendChild(b)});
+var sv=loadSave();if(sv){var bc=el("button","choice big",u("cont")+(sv.si+1));bc.type="button";bc.addEventListener("click",function(){auStart();restore(sv)});w.appendChild(bc)}
+c.appendChild(w);PEND=null;drawChoices()}
+/* language */
+function applyLang(){document.documentElement.lang=LANG;document.title=u("title")+" // "+(LANG==="es"?"un juego para estudiantes de psicología":"a game for psychology students");$("h1").textContent=u("title");$("sub").textContent=u("sub");$("barl").textContent=u("bar");$("lang").textContent=LANG==="es"?"ES":"EN";$("ftitle").textContent=u("fileTitle");$("foot").textContent=u("foot");$("v1link").textContent=u("v1");setMute(AU.muted);drawFile();updHead();
+if(S.report&&S.done){drawReport()}else if(!S.started){drawStart()}else{redraw();drawChoices()}}
+function setLang(l){LANG=l;try{localStorage.setItem("ao-lang",l)}catch(e){}applyLang()}
+$("lang").addEventListener("click",function(){setLang(LANG==="es"?"en":"es")});
+$("mute").addEventListener("click",function(){auStart();setMute(!AU.muted)});
+document.addEventListener("keydown",function(e){if(!PEND||PEND.t!=="choices"||S.busy)return;var n=parseInt(e.key,10);if(n>=1&&n<=clist(S.si,S.ni).length)choose(n-1)});
+window.__ao={get S(){return S},choose:choose,setLang:setLang,pct:pct,SES:SES,clist:clist,loadSave:loadSave,clearSave:clearSave};
+nGame();S.started=false;applyLang();
+})();
+
+</script></body></html>
